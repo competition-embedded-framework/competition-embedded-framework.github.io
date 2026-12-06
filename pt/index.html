@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framework de projeto de sistemas embarcados para veículos de competição: Baja SAE, Fórmula SAE, drones, foguetes</title>
+<meta name="description" content="Framework de projeto, de código aberto, para a eletrônica embarcada de veículos de competição universitária (Baja SAE Brasil, Fórmula SAE, Formula Student, drones, foguetes): sete fases, rastreabilidade de requisitos, plugin de IA para Claude e ChatGPT e uma telemetria CAN como aplicação de referência.">
+<link rel="canonical" href="https://competition-embedded-framework.github.io/pt/">
+<link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://competition-embedded-framework.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Competition Embedded Framework">
+<meta property="og:title" content="Framework de projeto de sistemas embarcados para veículos de competição">
+<meta property="og:description" content="Um framework de projeto para a eletrônica embarcada de veículos de competição universitária, um plugin de IA que conduz a equipe por ele e uma telemetria CAN como aplicação de referência.">
+<meta property="og:url" content="https://competition-embedded-framework.github.io/pt/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://competition-embedded-framework.github.io/#org",
+      "name": "Competition Embedded Framework",
+      "url": "https://competition-embedded-framework.github.io/",
+      "sameAs": ["https://github.com/competition-embedded-framework"]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Embedded Design Framework",
+      "description": "Framework de projeto para a eletrônica embarcada de baixa tensão de veículos de competição universitária: sete fases, critérios de transição, rastreabilidade de requisitos, registros de decisão e modelos de artefatos.",
+      "codeRepository": "https://github.com/competition-embedded-framework/embedded-design-framework",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": [{"@type": "Person", "name": "Calebe Mignella Gutirrez"}, {"@type": "Person", "name": "Rodrigo Massao Tibana"}]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Plugin EDF",
+      "description": "Plugin de IA do framework de projeto de sistemas embarcados: Agent Skills, modelos de artefatos, perfis de competição e um servidor MCP com verificações determinísticas. Funciona no Claude Code, no app do Claude, no Codex e no ChatGPT.",
+      "codeRepository": "https://github.com/competition-embedded-framework/edf-plugin",
+      "programmingLanguage": "Python",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": [{"@type": "Person", "name": "Calebe Mignella Gutirrez"}, {"@type": "Person", "name": "Rodrigo Massao Tibana"}]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "baja-can-telemetry",
+      "description": "Telemetria e aquisição de dados por barramento CAN, de código aberto, para carros de Baja SAE e Fórmula SAE: Raspberry Pi, 4G, MQTT, InfluxDB e painel Grafana ao vivo.",
+      "codeRepository": "https://github.com/competition-embedded-framework/baja-can-telemetry",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": [{"@type": "Person", "name": "Calebe Mignella Gutirrez"}, {"@type": "Person", "name": "Rodrigo Massao Tibana"}]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/pt/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="currentColor" opacity=".12"/><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 16.5l3.5 3.5L21 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11h4M1 16h4M1 21h4M27 11h4M27 16h4M27 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Competition Embedded Framework
+  </a>
+  <nav class="lang" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a> · <strong>Português</strong></nav>
+</header>
+
+<main>
+<div class="hero">
+  <p class="kicker">Código aberto · Baja SAE Brasil · Fórmula SAE · Formula Student</p>
+  <h1>Um framework de projeto para a eletrônica de veículos de competição</h1>
+  <p class="lead">As equipes universitárias renovam boa parte dos membros a cada temporada, e na eletrônica embarcada os requisitos, as decisões de projeto e os resultados de ensaio costumam ir embora com eles. O framework de projeto (EDF, de Embedded Design Framework) torna esse conhecimento explícito e rastreável, para que a próxima equipe herde uma base em vez de uma folha em branco.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/competition-embedded-framework/edf-plugin">Usar com um assistente de IA</a>
+    <a class="btn" href="https://github.com/competition-embedded-framework/embedded-design-framework">Ler o framework</a>
+    <a class="btn" href="https://github.com/competition-embedded-framework/baja-can-telemetry">Ver a aplicação</a>
+  </div>
+</div>
+
+<section id="projects">
+  <h2>Três repositórios</h2>
+  <p class="sub">O método, uma ferramenta que conduz a equipe por ele e um sistema completo feito com ele.</p>
+  <div class="cards">
+    <article class="card">
+      <p class="tag">O método</p>
+      <h3>Framework de projeto</h3>
+      <p>Sete fases ligadas por critérios de transição, uma matriz de rastreabilidade que liga cada requisito ao seu projeto e ao seu ensaio, registros de decisão, modelos de artefatos e regras de adaptação que ajustam o processo ao tamanho da equipe.</p>
+      <a class="more" href="https://github.com/competition-embedded-framework/embedded-design-framework">embedded-design-framework →</a>
+    </article>
+    <article class="card">
+      <p class="tag">A ferramenta</p>
+      <h3>Plugin EDF para assistentes de IA</h3>
+      <p>Skills, modelos e perfis de competição com que o Claude, o Codex ou o ChatGPT conduzem cada fase com a equipe e escrevem os artefatos como arquivos no repositório dela. Um servidor MCP faz as verificações determinísticas: auditoria de rastreabilidade, critérios de transição, cobertura.</p>
+      <a class="more" href="https://github.com/competition-embedded-framework/edf-plugin">edf-plugin →</a>
+    </article>
+    <article class="card">
+      <p class="tag">A aplicação de referência</p>
+      <h3>Telemetria CAN do Baja</h3>
+      <p>Aquisição de dados e telemetria por barramento CAN do carro da equipe Poli Baja: um Raspberry Pi lê o barramento, publica por 4G e MQTT no InfluxDB, e o box acompanha um painel Grafana ao vivo com tempo de volta, mapa da pista e alertas.</p>
+      <a class="more" href="https://github.com/competition-embedded-framework/baja-can-telemetry">baja-can-telemetry →</a>
+    </article>
+  </div>
+</section>
+
+<section id="framework">
+  <h2>O framework em sete fases</h2>
+  <p class="sub">Para a eletrônica de baixa tensão: instrumentação, aquisição e registro de dados, telemetria, interfaces do piloto e da equipe e a alimentação delas. Os requisitos e ensaios ambientais se baseiam na série ISO 16750 e no regulamento da competição.</p>
+  <ol class="phases">
+    <li><b>Pré-requisitos</b><span>escopo, partes interessadas, regulamento, restrições da equipe</span></li>
+    <li><b>Arquitetura e topologia</b><span>módulos, interfaces, barramentos como o CAN</span></li>
+    <li><b>Hardware e firmware</b><span>esquemáticos, placas, primeira energização</span></li>
+    <li><b>Software e interfaces</b><span>o software do box e o que o piloto vê</span></li>
+    <li><b>Alimentação elétrica</b><span>balanço de consumo, proteção, distribuição</span></li>
+    <li><b>Validação</b><span>ensaios de bancada e de pista, injeção de falhas</span></li>
+    <li><b>Documentação</b><span>uma base que a próxima equipe consegue retomar</span></li>
+  </ol>
+</section>
+
+<section id="plugin">
+  <h2>Use com um assistente de IA</h2>
+  <p class="sub">O plugin faz do assistente um facilitador do processo, sem substituir o julgamento da equipe. Ele não inventa item de regulamento, cláusula de norma nem valor medido, e cada revisão de fase é decidida por um revisor humano.</p>
+  <div class="two">
+    <div>
+      <h3>Claude Code</h3>
+      <pre><code>/plugin marketplace add competition-embedded-framework/edf-plugin
+/plugin install edf@competition-embedded-framework</code></pre>
+      <h3>OpenAI Codex</h3>
+      <pre><code>codex plugin marketplace add competition-embedded-framework/edf-plugin</code></pre>
+      <p>O app do Claude e o app do ChatGPT adicionam o mesmo marketplace, <code>competition-embedded-framework/edf-plugin</code>, pela tela de Plugins. No navegador e nos planos gratuitos, use os ZIPs das skills ou o kit de Projeto da <a href="https://github.com/competition-embedded-framework/edf-plugin/releases/latest">última versão</a>.</p>
+    </div>
+    <div>
+      <h3>O que ele faz</h3>
+      <ul class="plain">
+        <li>Conduz cada uma das sete fases, passo a passo, com métodos e listas de verificação.</li>
+        <li>Escreve os artefatos como arquivos: requisitos, arquitetura, lista de materiais, plano de ensaios, registros de decisão, não conformidades.</li>
+        <li>Audita a rastreabilidade: requisito sem ensaio, ensaio órfão, identificador reutilizado.</li>
+        <li>Adapta-se à categoria por perfis: Baja SAE, Fórmula SAE, drones, foguetes, ou um perfil montado para a sua categoria.</li>
+        <li>Gera um relatório de situação com a matriz de rastreabilidade e a evolução ao longo do tempo, e exporta a matriz para Excel.</li>
+        <li>Verifica a rastreabilidade a cada push, com um workflow pronto do GitHub Actions.</li>
+        <li>Tem um módulo de segurança opcional para sistemas críticos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="thesis">
+  <h2>De onde vem</h2>
+  <p class="sub">O framework foi proposto e aplicado de ponta a ponta num Trabalho de Formatura de Engenharia Elétrica da Escola Politécnica da USP (2026), seguindo a Design Science Research Methodology.</p>
+  <blockquote>GUTIRREZ, Calebe Mignella; TIBANA, Rodrigo Massao. <cite>Desenvolvimento e aplicação de um framework de projeto para sistemas eletrônicos embarcados em veículos de competição</cite>. Trabalho de Formatura (Engenharia Elétrica), Escola Politécnica, Universidade de São Paulo, São Paulo, 2026.</blockquote>
+  <p>Orientador: Prof. Dr. Renato Machado Monaro. Os documentos do framework e o TCC serão publicados no <a href="https://github.com/competition-embedded-framework/embedded-design-framework">repositório do framework</a> depois da aprovação das versões finais.</p>
+</section>
+</main>
+
+<footer>
+  <p>Autores: Calebe Mignella Gutirrez (<a href="https://github.com/CalebeMG">CalebeMG</a>) e Rodrigo Massao Tibana (<a href="https://github.com/massaotibana">massaotibana</a>).</p>
+  <p>Framework e plugin sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, código da telemetria sob licença MIT: use e adapte para a sua equipe, citando os autores.</p>
+  <p><a href="https://github.com/competition-embedded-framework">github.com/competition-embedded-framework</a></p>
+</footer>
+
+</div>
+</body>
+</html>
