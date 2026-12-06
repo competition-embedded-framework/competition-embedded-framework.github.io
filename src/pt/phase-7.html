@@ -1,0 +1,97 @@
+<section>
+  <h2>Para que serve</h2>
+  <p>A maior parte do conteúdo já existe, porque a documentação foi sendo escrita durante o projeto. A Fase 7 <b>confere, organiza e completa</b> esse material para dois públicos: quem opera e mantém o sistema, e quem vai continuar o desenvolvimento no próximo ciclo.</p>
+  <p>Os documentos carregam o conhecimento que dá para escrever. O guia de integração e as atividades de passagem transmitem parte do que não dá.</p>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>Os artefatos de todas as fases.</li>
+    <li>A matriz de rastreabilidade com os resultados.</li>
+    <li>Os registros de não conformidade e de decisão.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <ol class="steps wide">
+    <li><h3>Fazer o inventário e a linha de base</h3>
+      <p>Liste todos os artefatos: identificador, versão, situação, local, responsável, tipo e público principal. Depois faça duas auditorias de configuração:</p>
+      <ul class="plain">
+        <li><b>funcional:</b> os resultados de verificação batem com as especificações (matriz de rastreabilidade contra o relatório de validação);</li>
+        <li><b>física:</b> o sistema construído bate com os desenhos, a lista de materiais, o código e os manuais (o veículo contra o esquemático, a lista de fios e a versão de firmware gravada).</li>
+      </ul>
+      <p>Corrija as divergências e defina a <b>linha de base</b>: o conjunto de versões que descreve o sistema entregue, com um nome único (como "Sistema 2026 v1.0") e <b>marcado no repositório</b>.</p></li>
+    <li><h3>Organizar o repositório</h3>
+      <p>Pastas que repetem as fases; um README na raiz dizendo o que é o sistema, onde está cada artefato e <b>por onde começar</b>; cada documento em formato editável e em PDF; arquivos obsoletos marcados ou movidos para uma pasta de histórico.</p></li>
+    <li><h3>Escrever o manual técnico</h3>
+      <p>Organizado pelas <b>tarefas</b> que o leitor precisa executar, para quem instala, opera, mantém e diagnostica sem conhecer o projeto:</p>
+      <ul class="plain">
+        <li>visão geral: propósito, arquitetura resumida, posição dos módulos;</li>
+        <li>especificações, com os valores <b>verificados</b>;</li>
+        <li>instalação: fixação, conexões, passagem do chicote, com figuras;</li>
+        <li>operação: ligar, conferir, iniciar e parar uma sessão, baixar os dados;</li>
+        <li>manutenção e calibração;</li>
+        <li><b>solução de problemas</b>, no formato sintoma, causa provável e ação;</li>
+        <li>referências: a lista de artefatos, com identificador e versão.</li>
+      </ul>
+      <p>Os passos são numerados e <b>conferidos por um membro que não os escreveu, executando-os no sistema real</b>.</p></li>
+    <li><h3>Escrever o guia de integração</h3>
+      <p>Do primeiro contato até a primeira contribuição, em quatro níveis:</p>
+      <ul class="plain">
+        <li><b>conformidade:</b> acesso ao repositório e às ferramentas, segurança no laboratório e no regulamento, organização das pastas;</li>
+        <li><b>esclarecimento:</b> o papel de quem chega, o estado do projeto (linha de base, NCs abertas, próximos passos) e o caminho de leitura: DPR, DAT, manual e matriz de rastreabilidade;</li>
+        <li><b>cultura:</b> as fases, os critérios de transição, a revisão de fase, o padrão de codificação e os registros de decisão;</li>
+        <li><b>conexão:</b> os responsáveis atuais, <b>ex-membros dispostos a ajudar</b>, o orientador, os fornecedores e os outros subsistemas.</li>
+      </ul>
+      <p>Inclua <b>atividades práticas</b>: compilar e gravar o firmware, abrir o esquemático, achar um requisito na matriz, repetir um ensaio de bancada pelo procedimento. Elas transformam leitura em experiência e, de quebra, testam a documentação.</p></li>
+    <li><h3>Registrar as lições aprendidas e planejar a passagem</h3>
+      <p>Cada lição (LL) tem: contexto; o que aconteceu; causa; recomendação; onde aplicar (a fase, o artefato ou o requisito a mudar); e origem. As fontes são as não conformidades, as decisões cujas premissas se mostraram falsas e as dificuldades do processo, como atrasos e retrabalho.</p>
+      <p>As lições e os <b>dados medidos</b> (vibração e temperatura nos pontos de montagem, consumo real, desempenho do rádio) viram <b>entradas da Fase 1 do próximo ciclo</b>.</p>
+      <p>Planeje a passagem <b>antes de as pessoas saírem</b>: uma reunião que usa o guia de integração e a linha de base como roteiro, e um <b>período de sobreposição</b> em que quem chega faz uma tarefa real ao lado de quem sai.</p></li>
+    <li><h3>Fazer o teste de transmissibilidade</h3>
+      <p>Um membro que não participou executa tarefas <b>só com os documentos</b>: achar a justificativa de um requisito, identificar a versão de firmware usada num ensaio, localizar um circuito no veículo pela lista de fios, repetir um ensaio de bancada. Registre as tarefas concluídas, o tempo e as dúvidas que exigiram ajuda. Cada dúvida aponta um trecho a melhorar.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Documento</th><th>O que é</th><th>Modelo</th></tr></thead>
+    <tbody>
+      <tr><td>Linha de base do ciclo</td><td>O inventário de artefatos e as versões que descrevem o sistema entregue</td><td><a href="{PLUGIN}/blob/main/templates/phase7/baseline.md">baseline.md</a></td></tr>
+      <tr><td>Manual técnico</td><td>Instalar, operar, manter e diagnosticar</td><td><a href="{PLUGIN}/blob/main/templates/phase7/manual-outline.md">manual-outline.md</a></td></tr>
+      <tr><td>Guia de integração</td><td>O caminho de quem chega, com atividades práticas</td><td><a href="{PLUGIN}/blob/main/templates/phase7/onboarding.md">onboarding.md</a></td></tr>
+      <tr><td>Lições aprendidas</td><td>Um registro por lição, com onde aplicar</td><td><a href="{PLUGIN}/blob/main/templates/records/LL.md">LL.md</a></td></tr>
+      <tr><td>Teste de transmissibilidade</td><td>Tarefas, tempos e dúvidas de quem não participou</td><td><a href="{PLUGIN}/blob/main/templates/phase7/transmissibility-test.md">transmissibility-test.md</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Quando o ciclo está concluído</h2>
+  <ul class="check">
+    <li>A linha de base está definida e marcada no repositório.</li>
+    <li>O manual técnico e o guia de integração foram revisados <b>e testados</b> por membros que não os escreveram.</li>
+    <li>As lições aprendidas estão registradas, cada uma com onde aplicar.</li>
+    <li>A matriz de rastreabilidade final está completa.</li>
+    <li>O teste de transmissibilidade foi feito, e o que ele apontou voltou para os documentos.</li>
+    <li>As entradas para o próximo ciclo estão registradas.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Um resumo de segurança para o revisor de segurança e para os inspetores da prova; os procedimentos de operação e de armamento no manual; e as lições aprendidas de segurança.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase7-documentation/SKILL.md">skill da Fase 7</a> (em inglês).</p>
+</section>
+
+<section>
+  <h2>E depois?</h2>
+  <p>O ciclo seguinte começa de novo na <a href="{ROOT}fase-1/">Fase 1</a>, agora com a linha de base, as lições e os dados medidos como entrada. É aí que o framework se paga.</p>
+</section>

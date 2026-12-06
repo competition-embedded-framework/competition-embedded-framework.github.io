@@ -1,0 +1,89 @@
+<section>
+  <h2>Para que serve</h2>
+  <p><b>Verificar</b> é confirmar que o sistema atende aos requisitos especificados. <b>Validar</b> é confirmar que, em uso e no ambiente real, ele serve aos usuários e ao seu propósito. Um sistema pode passar em todos os ensaios de bancada e falhar na pista, e por isso a fase combina ensaios controlados com uso real.</p>
+  <p>O plano e os resultados ficam numa planilha só, o <b>DVP&amp;R</b> (<i>Design Verification Plan and Report</i>, plano e relatório de verificação do projeto).</p>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>O DPR e a matriz de rastreabilidade, com o método previsto para cada requisito.</li>
+    <li>O sistema integrado das Fases 3 a 5.</li>
+    <li>Os relatórios de verificação dos módulos.</li>
+    <li>A matriz de robustez.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <ol class="steps wide">
+    <li><h3>Planejar</h3>
+      <p>O planejamento pode começar logo depois da aprovação do DPR. Parta do método previsto de cada requisito, confirme ou revise (anotando a mudança) e defina, por ensaio: o nível, o <b>critério de aceitação quantitativo tirado do enunciado do requisito</b>, o número de amostras, os recursos, o responsável e o <b>evento do projeto</b> que dispara o ensaio, em vez de uma data.</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Método</th><th>O que é</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Inspeção</td><td>Exame contra a documentação, com medições simples</td><td>Pinagem do conector contra a tabela de interfaces; chave exigida pelo regulamento presente</td></tr>
+          <tr><td>Análise</td><td>Cálculos, modelos, simulação</td><td>Memorial de autonomia da bateria; orçamento do enlace de rádio</td></tr>
+          <tr><td>Demonstração</td><td>Operação qualitativa, com pouca instrumentação</td><td>O piloto identifica o alerta; o registro começa ao ligar</td></tr>
+          <tr><td>Ensaio</td><td>Quantitativo, em condições controladas, com instrumentos</td><td>Acuracidade do canal contra uma referência; queda de tensão da ISO 16750-2</td></tr>
+        </tbody>
+      </table></div></li>
+    <li><h3>Escolher os ensaios de robustez por risco</h3>
+      <p>A designação ambiental do módulo diz quais ensaios se aplicam e com que severidade. Equipes raramente têm todos os equipamentos, então <b>priorize pela ordem de criticidade</b>. Muitos ensaios elétricos e térmicos precisam só de uma fonte programável, uma estufa e instrumentos comuns de laboratório; vibração precisa de uma mesa vibratória.</p>
+      <p>Registre o modo de operação do dispositivo durante cada solicitação e a classe mínima de estado funcional exigida. Com uma unidade reserva, <b>ensaie até a falha</b> em vez de parar na aprovação: isso revela a margem de robustez. Planeje também <b>medir vibração e temperatura nos pontos de montagem</b> nas primeiras sessões reais, para confirmar ou corrigir a matriz de robustez.</p></li>
+    <li><h3>Escrever os procedimentos</h3>
+      <p>Cada ensaio tem um procedimento escrito: objetivo e requisitos; configuração ensaiada, com as versões de hardware, firmware e software; montagem e instrumentos, com a acuracidade deles; condições iniciais; passos numerados; dados a registrar; e critério de aceitação.</p>
+      <p>Defina <em>antes</em> do ensaio como a repetibilidade é garantida e como o resultado é analisado: o instante de início da medição, a estatística (máximo, média, percentil), o número de repetições e a condição ambiente. Assim, julgar o resultado não exige interpretação.</p></li>
+    <li><h3>Executar por níveis</h3>
+      <p>Em níveis crescentes de integração:</p>
+      <ul class="plain">
+        <li>sistema na bancada, com todos os módulos e sinais simulados ou referências conhecidas;</li>
+        <li>ensaios de robustez;</li>
+        <li>instalação no veículo: fixação, passagem do chicote, conectores, itens do regulamento;</li>
+        <li>veículo parado com o motor ou a propulsão funcionando: interferência e comportamento real da alimentação;</li>
+        <li>sessões reais com o piloto e a equipe, <b>incluindo uma sessão tão longa quanto o cenário mais longo do DPR</b>.</li>
+      </ul>
+      <p>Em todos os níveis faz-se <b>injeção de falhas</b> (desconectar um sensor, tirar o cartão de memória, cortar o enlace de rádio, cortar a alimentação por um instante), comparando com o comportamento degradado especificado na máquina de estados do firmware. Confira também a <b>integridade dos dados</b> de cada ensaio: amostras perdidas, marcas de tempo crescentes e sem saltos, diferença de tempo entre módulos dentro da tolerância.</p></li>
+    <li><h3>Registrar resultados e não conformidades</h3>
+      <p>Cada execução registra data, configuração, instrumentos, nome do arquivo de dados brutos e resultado. <b>Os arquivos brutos são guardados sem alteração.</b></p>
+      <p>Um critério não atendido abre uma <b>não conformidade (NC)</b>: requisito e ensaio; descrição e evidência; severidade, pela ordem de criticidade; causa provável, <b>começando por repetir o ensaio e conferir o procedimento</b>, porque a falha pode vir do item, da integração ou do jeito de ensaiar; ação (correção de projeto, mudança de requisito por um registro de decisão, ou aceitação justificada); verificação da ação; e situação.</p>
+      <p>Uma NC num requisito ligado a variável crítica ou a segurança bloqueia a transição até ser resolvida.</p></li>
+    <li><h3>Fazer o relatório de validação</h3>
+      <p>Resuma o DVP&amp;R por requisito: aprovado, reprovado ou não ensaiado, com justificativa. Dois indicadores de cobertura: a <b>parcela de requisitos verificados</b> e a <b>parcela de requisitos críticos verificados</b>. Preencha a matriz de rastreabilidade com o ensaio, o resultado e a referência do registro. As NCs fechadas e as lições do processo alimentam a Fase 7.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Documento</th><th>O que é</th><th>Modelo</th></tr></thead>
+    <tbody>
+      <tr><td>DVP&amp;R</td><td>O plano (ensaio, requisitos, método, nível, critério, amostras, responsável, evento) e o relatório (data, configuração, resultado, situação, registro, NC)</td><td><a href="{PLUGIN}/blob/main/templates/phase6/DVPR.csv">DVPR.csv</a></td></tr>
+      <tr><td>Registros de ensaio</td><td>Um por execução, com a referência ao arquivo de dados brutos</td><td><a href="{PLUGIN}/blob/main/templates/records/TST.md">TST.md</a></td></tr>
+      <tr><td>Registros de não conformidade</td><td>Um por critério não atendido</td><td><a href="{PLUGIN}/blob/main/templates/records/NC.md">NC.md</a></td></tr>
+      <tr><td>Relatório de validação</td><td>O resumo por requisito e os indicadores de cobertura</td><td><a href="{PLUGIN}/blob/main/templates/phase6/validation-report.md">validation-report.md</a></td></tr>
+      <tr><td>Matriz de rastreabilidade</td><td>Agora com os resultados</td><td><a href="{PLUGIN}/tree/main/templates/trace">trace/</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Quando a fase está concluída</h2>
+  <ul class="check">
+    <li>Todo requisito tem um resultado ou uma justificativa registrada.</li>
+    <li>Todo requisito crítico foi aprovado.</li>
+    <li>As não conformidades estão fechadas, ou aceitas por uma decisão registrada.</li>
+    <li>A matriz de rastreabilidade está completa: alocação, item de projeto, verificação e situação.</li>
+    <li>Os arquivos de dados brutos estão preservados e referenciados nos registros.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Todo requisito de segurança é verificado por ensaio; há injeção de falha para cada causa do registro de perigos, medindo o tempo até o estado seguro; os itens L3 são ensaiados até a falha; e não se aceita não conformidade em itens L2 e L3.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase6-validation/SKILL.md">skill da Fase 6</a> e a <a href="{PLUGIN}/blob/main/skills/edf-phase6-validation/references/robustness-tests.md">tabela de ensaios de robustez</a> (em inglês).</p>
+</section>

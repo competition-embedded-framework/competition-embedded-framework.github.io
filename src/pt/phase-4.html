@@ -1,0 +1,67 @@
+<section>
+  <h2>Para que serve</h2>
+  <p>A Fase 4 projeta as partes com que as pessoas interagem: a interface do piloto ou operador (IHM, interface homem-máquina) e o software da equipe de apoio, que recebe, registra, mostra e analisa os dados. São dois usuários com restrições bem diferentes e um método só: o <b>projeto centrado no usuário</b> (ISO 9241-210). Entender o contexto de uso, especificar o que o usuário precisa, produzir soluções e avaliar com os usuários.</p>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>Os requisitos de interface e a ordem de criticidade do DPR.</li>
+    <li>O dicionário de dados do DAT, <b>aprovado</b>: ele é o contrato entre o firmware e o software.</li>
+  </ul>
+  <p>Se o ciclo cobre só um dos usuários, o escopo fica num registro de decisão, e os requisitos do outro continuam no DPR para o ciclo seguinte.</p>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <ol class="steps wide">
+    <li><h3>Levantar o contexto de uso e os cenários</h3>
+      <p>Para cada usuário, em que situações e condições o sistema é usado, a partir de conversas e da observação de sessões reais. Piloto: treinos e provas, vibração, sol direto, capacete, atenção na pilotagem. Equipe: acompanhamento ao vivo e análise depois da sessão, normalmente num notebook no box.</p>
+      <p>Escreva cenários curtos, ligados aos requisitos que os motivam.</p>
+      <div class="example"><span class="tag">Exemplo de cenário</span><p>Durante a prova, a temperatura do motor passa do limite; o piloto vê o alerta no painel e a equipe recebe o mesmo alerta na estação.</p></div></li>
+    <li><h3>Definir a informação e a organização das telas</h3>
+      <p>A prioridade segue a ordem de criticidade: primeiro os alertas de limite, depois os valores mais críticos, depois a informação secundária. Em telas que já existem, confira se a ordem segue a criticidade ou só a ordem em que as funções foram sendo feitas.</p>
+      <p>Para o piloto vale a <b>economia de atenção</b>: poucos itens, caracteres grandes, contraste alto e alertas que combinam cor com posição, forma ou piscar, nunca só a cor. Para a equipe, a forma e a taxa de atualização já estão no DPR; acrescente a organização das telas e as funções de análise, como sobrepor voltas e comparar sessões.</p></li>
+    <li><h3>Prototipar e implementar</h3>
+      <p>Um protótipo em papel ou numa ferramenta de desenho, <b>mostrado aos usuários antes de programar</b>. O software da equipe tem quatro blocos: <b>receber</b> (decodificar pelo dicionário de dados e descartar pacotes corrompidos), <b>registrar</b> (guardar o que chegou, sem alterar), <b>apresentar</b> (valores, gráficos, alertas) e <b>analisar</b> (importar os arquivos do registrador de bordo e calcular grandezas derivadas).</p>
+      <p>Limites de alerta, escalas e nomes de canais ficam num <b>arquivo de configuração</b>, não no código. Valem as mesmas regras de controle de versão do firmware.</p></li>
+    <li><h3>Especificar o formato de dados</h3>
+      <p>É um documento próprio, porque é a interface entre o firmware, o software e qualquer ferramenta futura. O cabeçalho traz: identificador da sessão que não dependa do relógio; data e hora de início com fuso; veículo e evento; versões de hardware, firmware e software; lista de canais (nome, unidade, taxa, resolução, módulo de origem); base de tempo e de onde vem a hora; e notas livres.</p>
+      <p>Texto delimitado serve à maioria das equipes. Quando possível, o formato transmitido é o mesmo que o armazenado.</p></li>
+    <li><h3>Verificar o software</h3>
+      <p>Testes unitários da decodificação e dos cálculos; testes do sistema inteiro com dados conhecidos; testes de versão, incluindo desempenho. Mantenha um <b>conjunto de arquivos e pacotes de referência</b> para rodar a cada versão, <b>com casos inválidos</b>: pacote corrompido, fora de ordem, faltando. O software deve continuar rodando e <em>sinalizar</em> a falha, em vez de mostrar valor errado.</p>
+      <p>Meça a <b>latência</b> entre a medição a bordo e a tela da equipe, contra o orçamento de tempo do DAT, e a operação contínua pela sessão mais longa do DPR.</p></li>
+    <li><h3>Avaliar com os usuários</h3>
+      <p>Primeiro com o veículo parado, depois em sessões reais. Interface do piloto: ele identifica cada item e cada alerta no tempo que tem? Software da equipe: observação de tarefas e, se quiser comparar versões e ciclos, o questionário SUS (dez itens, nota de 0 a 100). Problemas viram correções e, se preciso, mais uma rodada. O relatório traz participantes, tarefas, resultados e mudanças.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega e o que o revisor confere</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Artefato</th><th>Conteúdo mínimo</th><th>O revisor confere</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase4/scenarios.md">Contexto de uso e cenários</a></td><td>Usuários, situações, condições e cenários ligados aos requisitos</td><td>Todo requisito de interface do DPR coberto por um cenário</td></tr>
+      <tr><td>Interface do piloto</td><td>Telas, alertas, firmware ou configuração do painel</td><td>Aprovada pelo piloto numa avaliação registrada</td></tr>
+      <tr><td>Software de recepção e painel remoto</td><td>Código versionado, arquivo de configuração, README de instalação</td><td><b>Instalado e executado por um membro que não o desenvolveu, só com o README</b></td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase4/data-format.md">Especificação do formato de dados</a></td><td>Cabeçalho e canais</td><td>Coerente com o dicionário de dados atual do DAT</td></tr>
+      <tr><td>Rotina de análise depois da sessão</td><td>Importação, sincronização, grandezas derivadas</td><td>Processa os arquivos de referência sem erro</td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase4/evaluation-report.md">Relatório de verificação e avaliação</a></td><td>Ensaios, latência, questionário ou observação, correções</td><td>Latência e atualização dentro dos requisitos; problemas críticos resolvidos</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Rastreabilidade</h2>
+  <p>Cada cenário aponta para os seus requisitos de interface. Na matriz, esses requisitos ganham o arquivo de código ou de configuração que os implementa e o ensaio ou a avaliação com usuário que os verifica.</p>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Cada alerta de segurança tem uma resposta definida do operador, e <b>nenhuma decisão de segurança pode depender da interface ou do enlace de telemetria</b>.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase4-software-hmi/SKILL.md">skill da Fase 4</a> (em inglês).</p>
+</section>

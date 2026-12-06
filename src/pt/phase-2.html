@@ -1,0 +1,81 @@
+<section>
+  <h2>Para que serve</h2>
+  <p>A Fase 2 decide <b>quais funções existem, em quais módulos físicos elas rodam, onde esses módulos ficam e como conversam</b>: os blocos, a tecnologia de cada bloco e as interfaces. O nível de detalhe é o que basta para as Fases 3, 4 e 5 andarem em paralelo sem conflito. Não se projeta circuito nem se escolhe peça aqui.</p>
+  <p>O resultado é o <b>Documento de Arquitetura e Topologia (DAT)</b>.</p>
+  <div class="note">Princípio da fase: <b>trabalhe das interfaces para dentro</b>. Sistemas costumam falhar nas interfaces.</div>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>O DPR v1.0 e a matriz de rastreabilidade v0.1.</li>
+    <li>Os limites de custo e de massa da equipe. Se não existirem, as alternativas são comparadas entre si e a escala usada fica registrada na decisão.</li>
+  </ul>
+  <p>Se o DPR ainda não foi aprovado, tudo o que for feito aqui é <b>provisório</b> e deve ser registrado assim.</p>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <ol class="steps wide">
+    <li><h3>Começar pela fonte de energia</h3>
+      <p>Bateria própria, bateria compartilhada com o veículo ou alimentação por outro sistema? A resposta define se a fonte está dentro ou fora da fronteira do sistema.</p></li>
+    <li><h3>Traçar a fronteira e o diagrama de contexto</h3>
+      <p>O sistema como um bloco só, cercado por tudo com que troca energia, sinais ou informação: a alimentação do veículo, sensores e módulos que já existem, o piloto, a equipe, a estação de recepção e os <b>equipamentos impostos pela organização</b> da prova (registradores oficiais, transponders, chaves gerais). Esses últimos viram interfaces externas obrigatórias.</p></li>
+    <li><h3>Montar a arquitetura funcional</h3>
+      <p>Funções dizem <em>o quê</em>, não <em>como</em>. Um conjunto de partida comum para aquisição de dados: adquirir sinais, converter e processar, registrar a bordo, transmitir para a equipe, mostrar ao piloto, manter a base de tempo e distribuir energia. Ligue as funções pelos fluxos de dados e de energia.</p>
+      <p>Aloque <b>todo requisito a pelo menos uma função</b>. Requisito sem função é uma lacuna; função sem requisito é algo que ninguém pediu, e deve ser justificada ou removida.</p></li>
+    <li><h3>Gerar alternativas físicas</h3>
+      <p>Pelo menos <b>duas alternativas completas</b>: centralizada, distribuída ou híbrida. Use uma matriz morfológica, com as funções nas linhas e as soluções técnicas nas colunas. Separe as linhas que <em>definem</em> a alternativa (agrupamento em módulos, meio de comunicação) das que valem para qualquer uma (como o tipo de um sensor); estas são decididas à parte, em registros curtos.</p>
+      <p>Posicione cada módulo num setor do DPR: ele <b>herda os códigos de robustez</b> daquele setor, o que pode tornar uma alternativa inviável ou cara. Anote as distâncias, que dão o comprimento do chicote e a exposição das linhas analógicas.</p></li>
+    <li><h3>Avaliar e escolher</h3>
+      <p>Descarte as alternativas que violam um requisito obrigatório, como uma regra. Ordene as restantes com a mesma matriz ponderada da Fase 1, com a escala fixada antes de dar as notas. <b>Confira se a vencedora continua vencendo com pesos iguais</b>; se não, justifique os pesos. Em empate, pesam a reversibilidade (o custo de mudar depois) e o efeito da falha de um módulo sobre as outras funções.</p>
+      <p>O resultado vai para um registro de decisão, com as alternativas descartadas e as premissas.</p></li>
+    <li><h3>Definir as interfaces e o dicionário de dados</h3>
+      <p>Cada interface recebe um identificador e uma linha na tabela: origem e destino; tipo (energia, analógica, dados, mecânica); meio e protocolo, com a taxa; conector e pinagem preliminar; conteúdo; requisitos atendidos; e um <b>responsável</b>, que aprova as mudanças.</p>
+      <p>Depois vem o <b>dicionário de dados</b>: cada canal ou mensagem com nome, unidade, resolução, faixa, taxa de atualização e módulo de origem. Em CAN, também o identificador da mensagem, o período e a posição e a escala de cada sinal (um arquivo DBC é um bom formato). Defina o dicionário <b>por grandeza, não por nó</b>: isso mantém reversível a escolha entre arquiteturas.</p></li>
+    <li><h3>Definir a base de tempo</h3>
+      <p>Qual módulo fornece a referência e como os outros se sincronizam, para cumprir a tolerância do DPR. Se o DPR pede tempo absoluto desde a primeira amostra, preveja uma referência que sobreviva ao desligamento (um relógio com bateria), porque GNSS e rede podem não estar disponíveis na partida.</p></li>
+    <li><h3>Esboçar a arquitetura de alimentação</h3>
+      <p>Um diagrama de blocos com a fonte, a proteção principal, as chaves, os ramos e a regulação local de cada módulo. O dimensionamento é da Fase 5, mas a estrutura já é necessária.</p></li>
+    <li><h3>Fechar os orçamentos técnicos</h3>
+      <p>Distribua entre os módulos os recursos limitados: energia, taxa de dados por barramento e por enlace, armazenamento, latência e o enlace de rádio (ou a cobertura celular medida). Os valores alocados a cada módulo viram <b>requisitos derivados</b>, verificados nas Fases 3 a 6. Use uma margem mínima em torno de <b>20%</b> para valores estimados, que diminui à medida que as medições substituem as estimativas.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Documento</th><th>O que é</th><th>Modelo</th></tr></thead>
+    <tbody>
+      <tr><td>DAT v1.0</td><td>Contexto, arquitetura funcional, alternativas e decisão, arquitetura física, interfaces, orçamentos, riscos e pendências</td><td><a href="{PLUGIN}/blob/main/templates/phase2/DAT.md">DAT.md</a></td></tr>
+      <tr><td>Tabela de interfaces</td><td>Uma linha por interface, com responsável</td><td><a href="{PLUGIN}/blob/main/templates/phase2/interfaces.csv">interfaces.csv</a></td></tr>
+      <tr><td>Dicionário de dados</td><td>O contrato entre firmware e software</td><td><a href="{PLUGIN}/blob/main/templates/phase2/data-dictionary.csv">data-dictionary.csv</a></td></tr>
+      <tr><td>Registros de decisão</td><td>A escolha da arquitetura e as decisões menores</td><td><a href="{PLUGIN}/blob/main/templates/records/DEC.md">DEC.md</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Quando a fase está concluída</h2>
+  <ul class="check">
+    <li><b>Contexto e fronteira:</b> todo elemento externo ligado a pelo menos uma interface.</li>
+    <li><b>Arquitetura funcional:</b> todo requisito alocado; toda função justificada.</li>
+    <li><b>Alternativas e decisão:</b> pelo menos duas avaliadas; conferência dos pesos; decisão aprovada.</li>
+    <li><b>Arquitetura física:</b> todo módulo com setor e requisitos de robustez; diagrama de blocos da alimentação.</li>
+    <li><b>Interfaces:</b> toda interface com origem, destino e responsável; dicionário de dados na v1.0; base de tempo definida.</li>
+    <li><b>Orçamentos:</b> margem mínima registrada em cada um.</li>
+    <li><b>Riscos e pendências:</b> cada pendência com responsável e prazo.</li>
+    <li><b>Rastreabilidade:</b> nenhum requisito sem alocação.</li>
+  </ul>
+  <p>Com a aprovação, as Fases 3 a 5 podem começar. Mudar uma interface depois disso exige uma nova versão do DAT e um aviso às fases afetadas.</p>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Os requisitos de segurança são alocados a elementos independentes das funções comuns; decide-se redundância e intertravamento; faz-se uma análise de modos de falha da arquitetura e uma decisão de segurança.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase2-architecture/SKILL.md">skill da Fase 2</a>, <a href="{PLUGIN}/blob/main/skills/edf-phase2-architecture/references/criteria.md">critérios de avaliação</a> e <a href="{PLUGIN}/blob/main/skills/edf-phase2-architecture/references/budgets.md">orçamentos técnicos</a> (em inglês).</p>
+</section>

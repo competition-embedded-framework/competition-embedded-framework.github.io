@@ -1,0 +1,92 @@
+<section>
+  <h2>Para que serve</h2>
+  <p>Cada módulo do DAT vira uma <b>placa</b> e um <b>firmware</b>, verificados no nível do módulo. Hardware e firmware ficam na mesma fase porque dependem um do outro: o firmware é escrito para uma placa específica, e alguns defeitos de hardware só aparecem quando o firmware exercita os periféricos.</p>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>O DAT v1.0: módulos, interfaces, dicionário de dados e orçamentos.</li>
+    <li>O DPR v1.0: parâmetros das variáveis e matriz de robustez.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Antes de projetar: fazer, adaptar ou comprar?</h2>
+  <p>Para cada módulo, decida num registro de decisão: usar um módulo comercial pronto, adaptar um projeto anterior da equipe ou fazer uma placa nova. Pesam os projetos que já existem, a prática com a tecnologia, as habilidades disponíveis e por quanto tempo o item precisa ser reproduzível.</p>
+  <p>Módulos comerciais reduzem prazo e risco, e são bons para protótipos de bancada. Placas próprias reduzem massa, volume e conexões e facilitam a robustez.</p>
+  <div class="note"><b>Caminho reduzido, com módulo comercial:</b> o esquemático vira um diagrama de interligação com a pinagem de cada conexão; o pacote de fabricação vira uma lista de montagem; se o processador roda um sistema operacional, o firmware vira o programa mais os serviços configurados, sob o mesmo controle de versão. <b>As etapas de verificação continuam iguais.</b></div>
+</section>
+
+<section>
+  <h2>Passo a passo: hardware</h2>
+  <ol class="steps wide">
+    <li><h3>Selecionar componentes e sensores</h3>
+      <p>Para cada canal do dicionário de dados (sensor e condicionamento) e para cada módulo (processador, memória, transceptores, reguladores), responda a sete perguntas: faixa; acuracidade, incluindo a resolução do conversor; resposta dinâmica; temperatura, contra o código do setor; proteção e fixação, contra o grau de proteção e a vibração; interface elétrica; e disponibilidade, com uma alternativa.</p>
+      <p>Prefira componentes com qualificação automotiva quando houver; não é obrigatório. Obrigatória é a compatibilidade de temperatura com o setor de montagem. Toda peça entra na <b>lista de materiais</b> com o requisito ou a interface que ela atende.</p></li>
+    <li><h3>Projetar o esquemático</h3>
+      <p>Em folhas hierárquicas que repetem os blocos do DAT: entrada de alimentação e proteção, regulação, processador, condicionamento, comunicação e conectores. Os conectores seguem a tabela de interfaces; se houver divergência, corrige-se <b>primeiro o DAT</b>.</p>
+      <p>A entrada de alimentação é projetada para os eventos elétricos do código escolhido: faixa de tensão, sobretensão, quedas, inversão de polaridade e transitórios. As entradas analógicas levam filtro anti-aliasing e proteção. Preveja pontos de teste e acesso para depuração.</p>
+      <p>Antes do layout, rode a verificação de regras elétricas e faça uma revisão por inspeção: interfaces, valores e potências, proteções, desacoplamento e o consumo estimado contra o orçamento de energia. Cada correção vira um registro de decisão, e cada valor calculado vira uma conferência planejada na bancada. Quem confirma os números é a placa, não a revisão.</p></li>
+    <li><h3>Fazer o layout e os arquivos de fabricação</h3>
+      <p>Posicione por bloco funcional; separe o analógico sensível do digital e da potência; mantenha o plano de terra contínuo; siga as regras do fabricante desde antes do roteamento; confira o contorno, os conectores e os furos contra a caixa do setor.</p>
+      <p>O pacote de fabricação é gerado <b>a partir de uma versão identificada do repositório</b>, e a revisão da placa vai <b>impressa na serigrafia</b>.</p></li>
+    <li><h3>Montar e energizar aos poucos</h3>
+      <p>Inspeção visual; continuidade e resistência entre as trilhas de alimentação e o terra, antes de ligar; primeira energização numa <b>fonte de bancada com limite de corrente</b>, comparando com a corrente esperada; a tensão de cada regulador nos pontos de teste; firmware mínimo, com cada periférico testado sozinho.</p>
+      <p>Os resultados e as <b>modificações</b> (peça trocada, fio de reparo) vão para o registro de montagem: é a configuração <em>como construída</em>. O consumo medido segue para a Fase 5.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Passo a passo: firmware</h2>
+  <ol class="steps wide" start="5" style="counter-reset: s 4">
+    <li><h3>Definir a arquitetura</h3>
+      <p>Em camadas: abstração de hardware (drivers), serviços (aquisição, registro, comunicação, base de tempo) e aplicação (modos de operação). Os modos formam uma <b>máquina de estados</b>: inicialização, normal, degradado e falha.</p>
+      <p>Para cada falha previsível (sensor desconectado, sem cartão de memória, enlace de rádio perdido, barramento fora do ar), especifique o comportamento degradado e a recuperação. Essa especificação é a referência para a injeção de falhas da Fase 6. Os tempos de execução e a carga do processador são <b>medidos no hardware real</b>.</p></li>
+    <li><h3>Implementar e versionar</h3>
+      <p>Um padrão de codificação registrado no repositório. Tudo sob controle de versão; cada commit cita o requisito, a interface ou a não conformidade que o motivou; as versões seguem o formato maior.menor.correção; e <b>a versão é escrita no cabeçalho de todo arquivo de dados</b> que o sistema produz.</p>
+      <p>Cada arquivo-fonte começa com um comentário dizendo o propósito, as interfaces que implementa e os requisitos que atende. Um <b>README</b> explica como compilar, gravar e testar sem ajuda.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Verificação do módulo</h2>
+  <p>Em três níveis:</p>
+  <ul class="plain">
+    <li><b>Testes unitários</b> da lógica, no computador: escalas, filtros, montagem de pacotes.</li>
+    <li><b>Integração no hardware</b>, com estímulos conhecidos: fontes de tensão, geradores de sinal, referências físicas.</li>
+    <li><b>Desempenho:</b> acuracidade por canal, tempos de execução, taxa de amostragem efetiva e consumo.</li>
+  </ul>
+  <p>A acuracidade é a leitura do sistema comparada com a de um instrumento de referência em vários pontos da faixa, com a diferença abaixo do exigido <b>já contando a incerteza da própria referência</b>. Cada ensaio recebe um identificador TST e um registro com as versões de hardware e de firmware, os instrumentos e o resultado. O conjunto é o relatório de verificação do módulo.</p>
+  <p>Se a placa própria atrasar, um protótipo com módulo comercial pode seguir para a Fase 6 como configuração provisória: a diferença fica num registro de decisão, e os ensaios afetados são repetidos na placa final.</p>
+</section>
+
+<section>
+  <h2>O que a fase entrega e o que o revisor confere</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Artefato</th><th>Conteúdo mínimo</th><th>O revisor confere</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase3/BOM.csv">Lista de materiais</a></td><td>Cada item com código do fabricante e rastreabilidade</td><td>Todo item ligado a um requisito ou a uma interface; temperatura compatível com o setor</td></tr>
+      <tr><td>Esquemático</td><td>Folhas por bloco do DAT; conectores conforme a tabela de interfaces; proteções de entrada</td><td>Revisão por inspeção registrada</td></tr>
+      <tr><td>Arquivos de fabricação</td><td>Gerber, furação, lista de materiais, posicionamento; revisão na placa</td><td>Gerados de uma versão identificada do repositório</td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase3/bringup-log.md">Registro de montagem</a></td><td>As etapas da energização, as medições e as modificações</td><td>Configuração como construída registrada; consumo enviado à Fase 5</td></tr>
+      <tr><td>Código-fonte</td><td>Camadas, máquina de estados, padrão de codificação, README</td><td>Versão numerada e marcada no repositório</td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase3/module-verification.md">Relatório de verificação</a></td><td>Ensaios, instrumentos e resultados</td><td>Todo requisito alocado ao módulo verificado, ou com não conformidade aberta</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Rastreabilidade</h2>
+  <p>Na matriz, preenche-se o <em>item de projeto</em> (folha do esquemático, componente, arquivo de código) de cada requisito alocado ao módulo, e os ensaios com os resultados. A coluna de rastreabilidade da lista de materiais e os cabeçalhos dos arquivos dão o caminho de volta.</p>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Análise de modos de falha do projeto para placas L2 e L3; tratamento de watchdog e de queda de tensão; estado definido ao ligar e ao desligar; estado seguro na máquina de estados; padrão de codificação completo com análise estática no código de segurança; e revisão de código por uma segunda pessoa.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase3-hardware-firmware/SKILL.md">skill da Fase 3</a> e <a href="{PLUGIN}/blob/main/skills/edf-phase3-hardware-firmware/references/checklists.md">listas de verificação</a> (em inglês).</p>
+</section>

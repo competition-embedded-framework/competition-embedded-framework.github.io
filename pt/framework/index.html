@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O framework em detalhe: sete fases para projetar a eletrônica de uma equipe de competição</title>
+<meta name="description" content="Explicação completa do framework de projeto de sistemas embarcados (EDF) para equipes de competição: escopo, sete fases, critérios de transição, matriz de rastreabilidade, registros de decisão e adaptação ao tamanho da equipe.">
+<link rel="canonical" href="https://competition-embedded-framework.github.io/pt/framework/">
+<link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/framework/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Competition Embedded Framework">
+<meta property="og:title" content="O framework em detalhe: sete fases para projetar a eletrônica de uma equipe de competição">
+<meta property="og:description" content="Explicação completa do framework de projeto de sistemas embarcados (EDF) para equipes de competição: escopo, sete fases, critérios de transição, matriz de rastreabilidade, registros de decisão e adaptação ao tamanho da equipe.">
+<meta property="og:url" content="https://competition-embedded-framework.github.io/pt/framework/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "O framework em detalhe",
+ "description": "Explicação completa do framework de projeto de sistemas embarcados (EDF) para equipes de competição: escopo, sete fases, critérios de transição, matriz de rastreabilidade, registros de decisão e adaptação ao tamanho da equipe.",
+ "inLanguage": "pt-BR",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Calebe Mignella Gutirrez"
+  },
+  {
+   "@type": "Person",
+   "name": "Rodrigo Massao Tibana"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/pt/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="currentColor" opacity=".12"/><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 16.5l3.5 3.5L21 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11h4M1 16h4M1 21h4M27 11h4M27 16h4M27 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Competition Embedded Framework
+  </a>
+  <nav class="lang" aria-label="Idioma"><strong>Português</strong></nav>
+</header>
+
+<main class="doc">
+<div class="hero">
+  <p class="kicker">Framework de projeto de sistemas embarcados</p>
+  <h1>O framework em detalhe</h1>
+  <p class="lead">O que é, como as sete fases se encaixam e quais regras valem do começo ao fim do projeto. Cada fase tem a sua própria página, com o passo a passo completo.</p>
+</div>
+<nav class="phase-nav" aria-label="Fases do framework"><a href="/pt/framework/" aria-current="page">Visão geral</a><a href="/pt/framework/fase-1/"><b>1</b> Pré-requisitos</a><a href="/pt/framework/fase-2/"><b>2</b> Arquitetura e topologia</a><a href="/pt/framework/fase-3/"><b>3</b> Hardware e firmware</a><a href="/pt/framework/fase-4/"><b>4</b> Software e IHM</a><a href="/pt/framework/fase-5/"><b>5</b> Alimentação elétrica</a><a href="/pt/framework/fase-6/"><b>6</b> Validação</a><a href="/pt/framework/fase-7/"><b>7</b> Documentação técnica</a></nav>
+<section id="indice">
+  <h2>Nesta página</h2>
+  <ol class="toc">
+    <li><a href="#problema">O problema que ele resolve</a></li>
+    <li><a href="#ideia">A ideia central</a></li>
+    <li><a href="#escopo">O que ele cobre</a></li>
+    <li><a href="#fases">As sete fases</a></li>
+    <li><a href="#estrutura">Como toda fase é organizada</a></li>
+    <li><a href="#transicao">Critérios de transição e revisão de fase</a></li>
+    <li><a href="#principios">Quatro princípios</a></li>
+    <li><a href="#ids">Identificadores e versões</a></li>
+    <li><a href="#matriz">A matriz de rastreabilidade</a></li>
+    <li><a href="#dec">O registro de decisão</a></li>
+    <li><a href="#adaptacao">Adaptação ao tamanho da equipe</a></li>
+    <li><a href="#perfis">Perfis por categoria</a></li>
+    <li><a href="#seguranca">Módulo de segurança</a></li>
+    <li><a href="#avaliacao">Como saber se está funcionando</a></li>
+    <li><a href="#origem">De onde vêm as ideias</a></li>
+  </ol>
+</section>
+
+<section id="problema">
+  <h2>O problema que ele resolve</h2>
+  <p>Equipes de competição desenvolvem seus projetos em ciclos curtos, marcados pelo calendário de provas, e renovam boa parte dos membros a cada ciclo. Na eletrônica isso pesa mais do que parece: o porquê de um sensor, a premissa por trás de uma proteção e o resultado de um ensaio costumam existir só na cabeça de quem fez. Quando essa pessoa se forma, a equipe resolve de novo problemas que já tinham sido resolvidos.</p>
+  <p>No subsistema eletrônico da Equipe Poli Baja, de onde o framework nasceu, a saída de membros variou entre 33% e 100% nos cinco ciclos levantados no trabalho. Em um deles, ninguém que começou o ciclo estava lá no fim.</p>
+</section>
+
+<section id="ideia">
+  <h2>A ideia central</h2>
+  <p>O framework parte de uma exigência só, chamada de <b>transmissibilidade</b>: um novo integrante precisa conseguir entender o que foi feito, por que cada decisão foi tomada e qual é o próximo passo, <b>sem perguntar para quem fez</b>.</p>
+  <p>Para isso, cada fase do projeto produz artefatos (documentos, esquemáticos, código comentado, registros de decisão) que servem a dois propósitos ao mesmo tempo: são o resultado técnico da fase e são o material de formação de quem chega depois. Todo artefato é escrito pensando em alguém que não estava na sala.</p>
+  <p>Documento não guarda tudo o que uma pessoa sabe. Por isso o registro escrito é a estratégia principal, e o contato direto entre membros (revisões em dupla, um período de sobreposição entre gestões, ex-membros dispostos a ajudar) entra como apoio.</p>
+</section>
+
+<section id="escopo">
+  <h2>O que ele cobre</h2>
+  <p>A <b>eletrônica de baixa tensão</b> do que a equipe constrói para competir, seja um carro, um drone, um foguete ou um robô:</p>
+  <ul class="plain">
+    <li>instrumentação e sensores;</li>
+    <li>aquisição e registro de dados;</li>
+    <li>telemetria;</li>
+    <li>interfaces com o piloto ou operador e com a equipe de apoio;</li>
+    <li>a distribuição de energia que alimenta tudo isso.</li>
+  </ul>
+  <h3>O que fica de fora</h3>
+  <ul class="plain">
+    <li>Sistemas de tração em alta tensão, em qualquer caso.</li>
+    <li>Funções cuja falha pode ferir alguém ou destruir o veículo: o controlador de voo de um drone, a ignição e a recuperação de um foguete, o circuito de desligamento de um carro, qualquer coisa que atue em freio ou acelerador. No framework base, a equipe documenta apenas as <em>interfaces</em> com esses sistemas.</li>
+  </ul>
+  <p>Quem precisa projetar um desses sistemas críticos de baixa tensão pode ligar o <a href="#seguranca">módulo de segurança</a>, que é opcional. O regulamento da categoria sempre prevalece sobre o framework.</p>
+</section>
+
+<section id="fases">
+  <h2>As sete fases</h2>
+  <p>Cada fase recebe artefatos das anteriores, tem um passo a passo e termina com um conjunto mínimo de documentos. A ordem segue dependências técnicas: não dá para projetar a placa antes de definir a arquitetura, nem validar o sistema antes de integrá-lo.</p>
+  <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="Diagrama das sete fases: 1 e 2 em sequência, 3, 4 e 5 em paralelo, depois 6 e 7, com um critério de transição entre as fases">
+    <g>
+      <rect class="box" x="4" y="92" width="132" height="62" rx="9"/><circle class="acc" cx="24" cy="112" r="11"/><text class="n" x="24" y="116" text-anchor="middle">1</text><text class="t" x="42" y="116">Pré-requisitos</text><text class="s" x="14" y="140">o que deve fazer</text>
+      <rect class="box" x="168" y="92" width="132" height="62" rx="9"/><circle class="acc" cx="188" cy="112" r="11"/><text class="n" x="188" y="116" text-anchor="middle">2</text><text class="t" x="206" y="116">Arquitetura</text><text class="s" x="178" y="140">módulos e interfaces</text>
+      <rect class="box" x="332" y="8" width="150" height="62" rx="9"/><circle class="acc" cx="352" cy="28" r="11"/><text class="n" x="352" y="32" text-anchor="middle">3</text><text class="t" x="370" y="32">Hardware e</text><text class="t" x="370" y="48">firmware</text>
+      <rect class="box" x="332" y="92" width="150" height="62" rx="9"/><circle class="acc" cx="352" cy="112" r="11"/><text class="n" x="352" y="116" text-anchor="middle">4</text><text class="t" x="370" y="116">Software e IHM</text><text class="s" x="342" y="140">o que as pessoas usam</text>
+      <rect class="box" x="332" y="176" width="150" height="62" rx="9"/><circle class="acc" cx="352" cy="196" r="11"/><text class="n" x="352" y="200" text-anchor="middle">5</text><text class="t" x="370" y="200">Alimentação</text><text class="s" x="342" y="224">energia e proteção</text>
+      <rect class="box" x="514" y="92" width="110" height="62" rx="9"/><circle class="acc" cx="534" cy="112" r="11"/><text class="n" x="534" y="116" text-anchor="middle">6</text><text class="t" x="552" y="116">Validação</text><text class="s" x="524" y="140">ensaios</text>
+      <rect class="box" x="656" y="92" width="100" height="62" rx="9"/><circle class="acc" cx="676" cy="112" r="11"/><text class="n" x="676" y="116" text-anchor="middle">7</text><text class="t" x="694" y="116">Docs</text><text class="s" x="666" y="140">passagem</text>
+      <path class="ln" d="M136 123H168M300 123H332M300 123C316 123 316 39 332 39M300 123C316 123 316 207 332 207M482 123H514M482 39C498 39 498 123 514 123M482 207C498 207 498 123 514 123M624 123H656"/>
+      <rect class="gate" x="146" y="117" width="12" height="12" transform="rotate(45 152 123)"/>
+      <rect class="gate" x="310" y="117" width="12" height="12" transform="rotate(45 316 123)"/>
+      <rect class="gate" x="492" y="117" width="12" height="12" transform="rotate(45 498 123)"/>
+      <rect class="gate" x="634" y="117" width="12" height="12" transform="rotate(45 640 123)"/>
+    </g>
+  </svg>
+  <p class="fine">Os losangos são os critérios de transição. As Fases 3, 4 e 5 podem andar em paralelo depois que as interfaces da Fase 2 são aprovadas.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Fase</th><th>Do que parte</th><th>O que entrega, no mínimo</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/pt/framework/fase-1/">1 Pré-requisitos</a></td><td>Regulamento da categoria; necessidades do projeto e dos usuários; módulos já existentes; lições de ciclos anteriores</td><td>Documento de Pré-Requisitos (DPR) v1.0; matriz de rastreabilidade v0.1</td></tr>
+      <tr><td><a href="/pt/framework/fase-2/">2 Arquitetura e topologia</a></td><td>DPR</td><td>Documento de Arquitetura e Topologia (DAT), com tabela de interfaces e dicionário de dados; registros de decisão</td></tr>
+      <tr><td><a href="/pt/framework/fase-3/">3 Hardware e firmware</a></td><td>DAT; DPR</td><td>Lista de materiais; esquemáticos; arquivos de fabricação; registro de montagem; código versionado; relatório de verificação do módulo</td></tr>
+      <tr><td><a href="/pt/framework/fase-4/">4 Software e IHM</a></td><td>Dicionário de dados do DAT; requisitos de interface do DPR</td><td>Interface do piloto ou operador; software de recepção e painel remoto; especificação do formato de dados; relatório de avaliação com usuários</td></tr>
+      <tr><td><a href="/pt/framework/fase-5/">5 Alimentação elétrica</a></td><td>DAT; DPR; consumo medido na Fase 3; regulamento</td><td>Diagrama elétrico; lista de fios e conectores; memorial de cálculo; registro de verificação do chicote</td></tr>
+      <tr><td><a href="/pt/framework/fase-6/">6 Validação</a></td><td>DPR; matriz de rastreabilidade; sistema integrado</td><td>Plano e relatório de verificação (DVP&amp;R); registros de ensaio e de não conformidade; matriz com os resultados</td></tr>
+      <tr><td><a href="/pt/framework/fase-7/">7 Documentação técnica</a></td><td>Artefatos de todas as fases</td><td>Manual técnico; guia de integração; lições aprendidas; linha de base do ciclo</td></tr>
+    </tbody>
+  </table></div>
+  <p>As Fases 3 e 4 só podem andar em paralelo com o <b>dicionário de dados</b> aprovado: ele é o contrato entre o firmware e o software.</p>
+</section>
+
+<section id="estrutura">
+  <h2>Como toda fase é organizada</h2>
+  <p>As sete fases têm a mesma estrutura, para que quem já fez uma reconheça as outras:</p>
+  <ol class="phases">
+    <li><b>Objetivo e escopo</b><span>para que serve a fase</span></li>
+    <li><b>Entradas</b><span>do que se precisa para começar, com identificação e versão</span></li>
+    <li><b>Etapas</b><span>o que fazer e com qual método</span></li>
+    <li><b>Artefatos de saída</b><span>o que produzir, a partir de modelos prontos</span></li>
+    <li><b>Critério de transição</b><span>a lista que diz quando a fase acabou</span></li>
+    <li><b>Rastreabilidade</b><span>como o trabalho se liga aos requisitos</span></li>
+  </ol>
+</section>
+
+<section id="transicao">
+  <h2>Critérios de transição e revisão de fase</h2>
+  <p>Uma fase só é encerrada quando os artefatos mínimos existem e passam por uma <b>revisão de fase</b>. Esse ponto de controle impede que o projeto avance sobre uma base incompleta, e tem um segundo efeito: a cada transição, o estado do projeto fica registrado em documentos revisados, e quem entrar dali em diante tem de onde partir.</p>
+  <h3>A revisão de fase</h3>
+  <p>É feita pela própria equipe. O revisor aplica a lista de verificação da fase e confere cada artefato contra a sua estrutura mínima, com uma pergunta de fundo: <em>alguém que não fez este trabalho consegue entendê-lo?</em> O resultado é um de três: aprovado, aprovado com pendências (cada uma com responsável e prazo) ou não aprovado.</p>
+  <p>O recomendado é um revisor que não produziu os artefatos: outro membro, outro subsistema, o professor orientador. Quando isso não é viável, os autores revisam o próprio trabalho e o registro diz que foi uma autorrevisão. Nos dois casos <b>quem decide é uma pessoa</b>; o assistente de IA prepara a revisão, mas não aprova.</p>
+  <h3>Quando o prazo aperta</h3>
+  <p>É comum começar uma fase antes de fechar a anterior. O framework aceita isso, desde que as decisões tomadas nessa condição sejam registradas como <b>provisórias</b> e revistas quando a fase anterior for encerrada.</p>
+  <h3>Requisitos que aparecem depois</h3>
+  <p>As fases seguintes sempre revelam requisitos que a Fase 1 não tinha como prever, como a interface com um módulo que já estava no veículo. Isso é esperado: o requisito novo entra no DPR pela regra de versões, com a fase que o revelou anotada como origem, e a matriz de rastreabilidade é atualizada antes da revisão da fase em andamento.</p>
+</section>
+
+<section id="principios">
+  <h2>Quatro princípios</h2>
+  <p>Valem durante todo o ciclo, em qualquer fase.</p>
+  <div class="cards benefits">
+    <article class="card"><h3>Rastreabilidade</h3><p>Todo requisito tem pelo menos um critério de verificação, e todo ensaio aponta para o requisito que o justifica. No fim dá para conferir que nada foi esquecido e que nenhum ensaio foi feito à toa.</p></article>
+    <article class="card"><h3>Gestão de configuração</h3><p>Os artefatos têm versão. É possível saber qual versão do documento de requisitos corresponde a qual versão do esquemático e do firmware.</p></article>
+    <article class="card"><h3>Documentação progressiva</h3><p>Os documentos são escritos durante o trabalho, curtos e perto do que descrevem. São atualizados nos eventos do projeto (revisões, não conformidades, decisões), e não por calendário.</p></article>
+    <article class="card"><h3>Transmissibilidade</h3><p>O que sai de cada fase é compreensível para quem não participou: texto claro, pouco jargão, e a citação dos requisitos que motivaram cada decisão.</p></article>
+  </div>
+</section>
+
+<section id="ids">
+  <h2>Identificadores e versões</h2>
+  <p>Cada item rastreável recebe um identificador único, que <b>nunca muda e nunca é reutilizado</b>, mesmo que o item seja removido.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Prefixo</th><th>O que identifica</th><th>Nasce na fase</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>REQ</td><td>Requisito (o derivado ganha um sufixo)</td><td>1 (derivados: 2 a 5)</td><td>REQ-012; REQ-012.1</td></tr>
+      <tr><td>FUN</td><td>Função da arquitetura funcional</td><td>2</td><td>FUN-03</td></tr>
+      <tr><td>MOD</td><td>Módulo físico</td><td>2</td><td>MOD-02</td></tr>
+      <tr><td>INT</td><td>Interface entre módulos, ou com o veículo e os usuários</td><td>2</td><td>INT-05</td></tr>
+      <tr><td>DEC</td><td>Registro de decisão de projeto</td><td>qualquer</td><td>DEC-007</td></tr>
+      <tr><td>TST</td><td>Ensaio ou caso de teste</td><td>3 a 6</td><td>TST-021</td></tr>
+      <tr><td>NC</td><td>Não conformidade</td><td>3 a 6</td><td>NC-004</td></tr>
+      <tr><td>LL</td><td>Lição aprendida</td><td>qualquer (consolidadas na 7)</td><td>LL-010</td></tr>
+    </tbody>
+  </table></div>
+  <p>No texto, cita-se primeiro o conteúdo e depois o identificador: "o atraso máximo de 2 s (REQ-018)".</p>
+  <h3>Versões</h3>
+  <ul class="plain">
+    <li><b>0.x</b>: rascunhos.</li>
+    <li><b>1.0</b>: a linha de base, aprovada no critério de transição.</li>
+    <li><b>1.1, 1.2…</b>: mudanças posteriores, anotadas no histórico do próprio documento.</li>
+  </ul>
+</section>
+
+<section id="matriz">
+  <h2>A matriz de rastreabilidade</h2>
+  <p>É uma planilha com uma linha por requisito, preenchida aos poucos. Ela é o que liga as fases: mostra de onde cada requisito veio, onde foi implementado e como foi comprovado.</p>
+  <svg class="diagram" viewBox="0 0 760 96" role="img" aria-label="Cadeia de rastreabilidade: origem, requisito, alocação, item de projeto, ensaio e situação">
+    <g>
+      <rect class="box" x="4" y="14" width="108" height="62" rx="9"/><text class="t" x="58" y="42" text-anchor="middle">Origem</text><text class="s" x="58" y="60" text-anchor="middle">regra, usuário</text>
+      <rect class="box" x="134" y="14" width="108" height="62" rx="9"/><text class="t" x="188" y="42" text-anchor="middle">Requisito</text><text class="s" x="188" y="60" text-anchor="middle">REQ · Fase 1</text>
+      <rect class="box" x="264" y="14" width="108" height="62" rx="9"/><text class="t" x="318" y="42" text-anchor="middle">Alocação</text><text class="s" x="318" y="60" text-anchor="middle">FUN, MOD · Fase 2</text>
+      <rect class="box" x="394" y="14" width="118" height="62" rx="9"/><text class="t" x="453" y="42" text-anchor="middle">Item de projeto</text><text class="s" x="453" y="60" text-anchor="middle">Fases 3, 4, 5</text>
+      <rect class="box" x="534" y="14" width="100" height="62" rx="9"/><text class="t" x="584" y="42" text-anchor="middle">Ensaio</text><text class="s" x="584" y="60" text-anchor="middle">TST · Fases 3 a 6</text>
+      <rect class="box" x="656" y="14" width="100" height="62" rx="9"/><text class="t" x="706" y="42" text-anchor="middle">Situação</text><text class="s" x="706" y="60" text-anchor="middle">Fase 6</text>
+      <path class="ln" d="M112 45H134M242 45H264M372 45H394M512 45H534M634 45H656"/>
+    </g>
+  </svg>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Coluna</th><th>Conteúdo</th><th>Preenchida na fase</th></tr></thead>
+    <tbody>
+      <tr><td>Requisito</td><td>Identificador, enunciado curto, versão</td><td>1</td></tr>
+      <tr><td>Origem</td><td>Seção do DPR, item do regulamento ou usuário</td><td>1</td></tr>
+      <tr><td>Método previsto</td><td>Inspeção, análise, demonstração ou ensaio</td><td>1</td></tr>
+      <tr><td>Alocação</td><td>Função, módulo e interface que atendem ao requisito</td><td>2</td></tr>
+      <tr><td>Item de projeto</td><td>Folha do esquemático, componente, arquivo de código, ramo de alimentação</td><td>3, 4 e 5</td></tr>
+      <tr><td>Verificação</td><td>Ensaio, resultado e onde está a evidência</td><td>3 a 6</td></tr>
+      <tr><td>Situação</td><td>Aprovado; reprovado com não conformidade aberta; não ensaiado, com justificativa</td><td>6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="example"><span class="tag">Exemplo ilustrativo de uma linha</span>
+    <p><b>REQ-018</b> O painel da equipe deve mostrar a temperatura do motor com atraso máximo de 2 s. · <b>Origem:</b> equipe de apoio · <b>Método:</b> ensaio · <b>Alocação:</b> FUN-04, MOD-02, INT-05 · <b>Item de projeto:</b> rotina de transmissão do firmware · <b>Verificação:</b> TST-021, atraso medido de 1,3 s · <b>Situação:</b> aprovado.</p>
+  </div>
+  <p>As lacunas saltam à vista: requisito sem origem, requisito sem ensaio, ensaio que não aponta para nenhum requisito. O plugin faz essa auditoria sozinho.</p>
+</section>
+
+<section id="dec">
+  <h2>O registro de decisão</h2>
+  <p>Toda decisão que afeta mais de um artefato, ou que é difícil de desfazer, ganha um registro curto (DEC). Ele guarda:</p>
+  <ul class="plain">
+    <li>identificador, título e situação (proposta, provisória, aprovada ou substituída por outra);</li>
+    <li>a pergunta e os requisitos envolvidos;</li>
+    <li>as alternativas, <b>incluindo as descartadas</b>;</li>
+    <li>os critérios e a análise (pesos e notas, ou o argumento, quando a decisão é de julgamento);</li>
+    <li>a decisão e a justificativa;</li>
+    <li>as <b>premissas</b>: se uma delas deixar de ser verdade, a decisão deve ser revista;</li>
+    <li>o que a decisão afeta (artefatos e fases), quem propôs, quem aprovou e a data.</li>
+  </ul>
+  <p>Decisões formais, informais e de julgamento são todas aceitas. O que não se aceita é decisão sem registro, nem que sejam poucas linhas.</p>
+  <div class="example"><span class="tag">Exemplo ilustrativo</span>
+    <p><b>DEC-007 Barramento entre os módulos.</b> Pergunta: como os módulos trocam dados? Alternativas: CAN, RS-485, fios dedicados por sinal. Decisão: CAN, pela imunidade a ruído e porque um módulo novo entra sem mexer no chicote. Premissa: os microcontroladores escolhidos têm controlador CAN. Afeta: DAT, tabela de interfaces, Fases 3 e 5.</p>
+  </div>
+</section>
+
+<section id="adaptacao">
+  <h2>Adaptação ao tamanho da equipe</h2>
+  <p>A regra é: <b>a formalidade é proporcional ao alcance no tempo</b>. O que atravessa a passagem de gestão, e vai ser lido por gente que ainda nem entrou na equipe, é o <b>núcleo</b>: pode ser reduzido, nunca omitido. O que só serve durante o ciclo pode ser simplificado. Cada simplificação vira um registro de decisão na abertura do ciclo ou da fase, dizendo a circunstância (equipe pequena, prazo, falta de equipamento de ensaio).</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Fase</th><th>Núcleo (nunca omitir)</th><th>Pode adaptar (com registro)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Requisitos com origem, justificativa e método de verificação; lista de conformidade com o regulamento; matriz v0.1</td><td>Quantidade de critérios e de variáveis candidatas; criticidade em alta, média e baixa; perfil de missão curto</td></tr>
+      <tr><td>2</td><td>Alocação dos requisitos; tabela de interfaces; dicionário de dados; decisão de arquitetura</td><td>Decisão por julgamento quando só uma alternativa é viável; orçamentos só para os recursos com pouca margem</td></tr>
+      <tr><td>3</td><td>Lista de materiais com rastreabilidade; esquemático e arquivos de fabricação versionados; registro de montagem; código versionado com README</td><td>Módulo comercial em vez de placa própria; extensão dos testes unitários; subconjunto do padrão de codificação</td></tr>
+      <tr><td>4</td><td>Especificação do formato de dados; README de instalação; avaliação com usuário</td><td>Um só usuário, com o escopo registrado; protótipo em papel; só observação, sem questionário</td></tr>
+      <tr><td>5</td><td>Itens do regulamento; memorial de cálculo; lista de fios</td><td>Nível de detalhe do diagrama elétrico; ensaio de autonomia em bancada ou em uso</td></tr>
+      <tr><td>6</td><td>Resultado ou justificativa para cada requisito; ensaios dos requisitos críticos; registros de não conformidade</td><td>Quais módulos são validados neste ciclo; ensaios de robustez escolhidos por risco; número de amostras</td></tr>
+      <tr><td>7</td><td>Linha de base; guia de integração; lições aprendidas; teste de transmissibilidade</td><td>Extensão do manual; organização do repositório</td></tr>
+    </tbody>
+  </table></div>
+  <p>O próprio escopo do ciclo pode ser adaptado: fazer as Fases 1 e 2 para o sistema inteiro e implementar só alguns módulos, com a decisão de abertura dizendo quais vão até a validação.</p>
+</section>
+
+<section id="perfis">
+  <h2>Perfis por categoria</h2>
+  <p>O método é o mesmo para qualquer categoria; o que muda é o contexto. Um <b>perfil</b> é um arquivo que reúne esse contexto para a equipe: o regulamento e a organização da prova, a norma ambiental de referência, como dividir o veículo em setores, as restrições de energia e de rádio e as variáveis típicas da categoria.</p>
+  <p>O plugin traz perfis de exemplo para <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/profiles/baja-sae.yaml">Baja SAE</a>, <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/profiles/formula-sae.yaml">Fórmula SAE</a>, <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/profiles/drone-uav.yaml">drones</a> e <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/profiles/rocketry.yaml">foguetes</a>, e um <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/profiles/_template.yaml">modelo</a> para qualquer outra. O perfil dá pistas de onde procurar; <b>todo valor continua precisando de fonte</b>, e a equipe sempre lê o regulamento em vigor.</p>
+</section>
+
+<section id="seguranca">
+  <h2>Módulo de segurança</h2>
+  <p>É opcional e serve para trazer ao escopo os sistemas de baixa tensão cuja falha pode ferir alguém: controlador de voo e modos de falha segura, armamento e recuperação de foguete, ignição, parada de emergência, circuito de desligamento.</p>
+  <p>Ele mantém as mesmas sete fases e acrescenta passos a elas: análise de perigos, níveis de integridade de L1 a L3, estado seguro, independência entre funções, verificação mais rigorosa e um revisor de segurança, de preferência alguém que não seja autor.</p>
+  <div class="note">O módulo se inspira na ISO 26262 e na IEC 61508, mas <b>não é conformidade</b> com nenhuma delas, e não foi avaliado no trabalho que deu origem ao framework. O assistente organiza a análise; quem assina a segurança é uma pessoa qualificada.</div>
+</section>
+
+<section id="avaliacao">
+  <h2>Como saber se está funcionando</h2>
+  <p>O framework foi projetado contra quatro requisitos próprios, e cada um tem indicadores que a equipe pode medir ao longo do ciclo.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Requisito</th><th>Pergunta</th><th>Indicadores</th></tr></thead>
+    <tbody>
+      <tr><td>Transmissibilidade</td><td>Quem não participou consegue achar as justificativas e fazer tarefas só com os documentos?</td><td>Tarefas feitas sem ajuda; tempo por tarefa; pedidos de ajuda</td></tr>
+      <tr><td>Reprodutibilidade</td><td>Os modelos bastam para executar as fases?</td><td>Artefatos aprovados na primeira revisão; pendências por artefato</td></tr>
+      <tr><td>Completude</td><td>O sistema foi verificado contra todos os requisitos, e os defeitos apareceram antes da prova?</td><td>Requisitos verificados; críticos aprovados; requisitos sem alocação ou sem ensaio; não conformidades por nível</td></tr>
+      <tr><td>Simplicidade</td><td>Quanto o processo custa e onde ele atrasa o projeto?</td><td>Horas por fase e parcela gasta documentando; atraso de cada transição; mudanças de requisito depois da linha de base</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="origem">
+  <h2>De onde vêm as ideias</h2>
+  <p>O framework não adota nenhuma metodologia por inteiro. Ele combina partes de várias, na medida que cabe numa equipe de competição:</p>
+  <ul class="plain">
+    <li><b>Modelo em V:</b> a rastreabilidade entre requisitos e critérios de verificação e o desenvolvimento por etapas, com verificação em cada nível antes de avançar.</li>
+    <li><b>Abordagens iterativas:</b> o refinamento dos requisitos quando surgem informações mais detalhadas, desde que a mudança seja registrada e levada às fases afetadas.</li>
+    <li><b>Normas de engenharia de sistemas</b> (ISO/IEC/IEEE 29148, IEEE 828, ISO/IEC/IEEE 15289): o que é um requisito bem escrito, o controle de versões e o conteúdo mínimo dos documentos, com a formalidade ajustada ao porte da equipe.</li>
+    <li><b>ISO 16750:</b> a referência para os requisitos e ensaios ambientais em veículos terrestres. Para outras categorias, o perfil indica a referência equivalente.</li>
+  </ul>
+  <p>Os métodos ágeis não foram a base. Eles ganham velocidade apoiando-se no conhecimento que está na cabeça da equipe, e é justamente esse conhecimento que a rotatividade leva embora.</p>
+  <p>O framework foi construído como pesquisa em <em>Design Science</em> num Trabalho de Formatura da Escola Politécnica da USP (2026) e aplicado de ponta a ponta ao sistema de aquisição de dados e telemetria de um protótipo Baja SAE.</p>
+</section>
+
+<section id="proximo">
+  <h2>Próximo passo</h2>
+  <p>Leia a <a href="/pt/framework/fase-1/">Fase 1: Pré-requisitos</a>, ou vá direto para a prática com o <a href="/pt/instalar/">guia de instalação do plugin</a>. Os modelos de todos os documentos estão na pasta <a href="https://github.com/competition-embedded-framework/edf-plugin/tree/main/templates">templates</a> do plugin.</p>
+</section>
+
+<nav class="phase-nav" aria-label="Fases do framework"><a href="/pt/framework/" aria-current="page">Visão geral</a><a href="/pt/framework/fase-1/"><b>1</b> Pré-requisitos</a><a href="/pt/framework/fase-2/"><b>2</b> Arquitetura e topologia</a><a href="/pt/framework/fase-3/"><b>3</b> Hardware e firmware</a><a href="/pt/framework/fase-4/"><b>4</b> Software e IHM</a><a href="/pt/framework/fase-5/"><b>5</b> Alimentação elétrica</a><a href="/pt/framework/fase-6/"><b>6</b> Validação</a><a href="/pt/framework/fase-7/"><b>7</b> Documentação técnica</a></nav>
+<p class="backhome"><a href="/pt/">← Início</a></p>
+</main>
+
+<footer>
+  <p>Autores: Calebe Mignella Gutirrez (<a href="https://github.com/CalebeMG">CalebeMG</a>) e Rodrigo Massao Tibana (<a href="https://github.com/massaotibana">massaotibana</a>).</p>
+  <p>Framework e plugin sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, código da telemetria sob licença MIT: use e adapte para a sua equipe, citando os autores.</p>
+  <p><a href="https://github.com/competition-embedded-framework">github.com/competition-embedded-framework</a></p>
+</footer>
+
+</div>
+</body>
+</html>

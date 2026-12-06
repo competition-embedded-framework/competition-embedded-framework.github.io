@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 1: Pré-requisitos | EDF</title>
+<meta name="description" content="Fase 1 do framework: como levantar e escrever os requisitos da eletrônica de uma equipe de competição, do regulamento à matriz de rastreabilidade. Passo a passo, documentos e critério de transição.">
+<link rel="canonical" href="https://competition-embedded-framework.github.io/pt/framework/fase-1/">
+<link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/framework/fase-1/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Competition Embedded Framework">
+<meta property="og:title" content="Fase 1: Pré-requisitos | EDF">
+<meta property="og:description" content="Fase 1 do framework: como levantar e escrever os requisitos da eletrônica de uma equipe de competição, do regulamento à matriz de rastreabilidade. Passo a passo, documentos e critério de transição.">
+<meta property="og:url" content="https://competition-embedded-framework.github.io/pt/framework/fase-1/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Fase 1: Pré-requisitos",
+ "description": "Fase 1 do framework: como levantar e escrever os requisitos da eletrônica de uma equipe de competição, do regulamento à matriz de rastreabilidade. Passo a passo, documentos e critério de transição.",
+ "inLanguage": "pt-BR",
+ "isPartOf": {
+  "@type": "TechArticle",
+  "url": "https://competition-embedded-framework.github.io/pt/framework/"
+ }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/pt/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="currentColor" opacity=".12"/><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 16.5l3.5 3.5L21 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11h4M1 16h4M1 21h4M27 11h4M27 16h4M27 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Competition Embedded Framework
+  </a>
+  <nav class="lang" aria-label="Idioma"><strong>Português</strong></nav>
+</header>
+
+<main class="doc">
+<div class="hero">
+  <p class="kicker">Framework de projeto de sistemas embarcados · Fase 1 de 7</p>
+  <h1>Fase 1: Pré-requisitos</h1>
+  <p class="lead">Decidir o que o sistema precisa fazer e em que condições, antes de escolher qualquer componente.</p>
+</div>
+<nav class="phase-nav" aria-label="Fases do framework"><a href="/pt/framework/">Visão geral</a><a href="/pt/framework/fase-1/" aria-current="page"><b>1</b> Pré-requisitos</a><a href="/pt/framework/fase-2/"><b>2</b> Arquitetura e topologia</a><a href="/pt/framework/fase-3/"><b>3</b> Hardware e firmware</a><a href="/pt/framework/fase-4/"><b>4</b> Software e IHM</a><a href="/pt/framework/fase-5/"><b>5</b> Alimentação elétrica</a><a href="/pt/framework/fase-6/"><b>6</b> Validação</a><a href="/pt/framework/fase-7/"><b>7</b> Documentação técnica</a></nav>
+<section>
+  <h2>Para que serve</h2>
+  <p>A Fase 1 decide <b>o que o sistema precisa fazer e em que condições</b>, antes de qualquer escolha de hardware, microcontrolador ou protocolo. O resultado é o <b>Documento de Pré-Requisitos (DPR)</b> na versão 1.0 e a primeira versão da matriz de rastreabilidade.</p>
+  <div class="note">Nesta fase não se propõe componente, arquitetura nem protocolo. Se a equipe já tem uma solução em mente, ela é anotada como <em>premissa</em> num registro de decisão, para não ser lida mais tarde como uma restrição.</div>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>O regulamento em vigor da categoria.</li>
+    <li>As necessidades ditas pelos usuários: piloto ou operador, outros subsistemas e equipe de apoio.</li>
+    <li>Os módulos que já existem no veículo, com as interfaces e as cargas informadas por quem cuida deles.</li>
+    <li>Os dados e as lições de ciclos anteriores.</li>
+    <li>O perfil da categoria, que dá pistas de onde procurar. Todo valor continua precisando de fonte.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <p>As etapas são feitas em ordem, e cada uma vira uma seção do DPR. Os julgamentos (pesos, notas, ordenações) são da equipe.</p>
+  <ol class="steps wide">
+    <li><h3>Selecionar e priorizar as variáveis</h3>
+      <p>Liste as grandezas candidatas a monitorar, por subsistema, olhando três eixos: funções vitais do veículo, atividade do piloto e parâmetros físicos do chassi. Imagens e outras informações que não são um número também entram como candidatas.</p>
+      <p>Avalie cada candidata por cinco critérios: segurança e desempenho, análise depois da sessão, viabilidade de instrumentar, decisões em tempo real e custo. Os pesos saem de uma comparação par a par, com conferência de coerência; as notas vão de 1 a 3. Defina um limite de corte, justifique-o e faça uma <b>análise de sensibilidade</b>: a lista muda se o limite ou os pesos mudarem um pouco?</p></li>
+    <li><h3>Definir acuracidade e taxa de amostragem</h3>
+      <p>Para cada variável escolhida, use um de quatro métodos: a sensibilidade do uso que se fará do dado, uma norma ou especificação, dados históricos ou uma estimativa de engenharia. Na taxa, aplique Nyquist com margem e filtro anti-aliasing; para grandezas suaves, o erro de interpolação; para grandezas em degrau, o tempo do evento.</p>
+      <p>Valor estimado fica marcado como <b>preliminar</b>, com a condição que fará revê-lo.</p></li>
+    <li><h3>Ordenar por criticidade</h3>
+      <p>Compare as variáveis par a par: a perda de qual delas prejudica mais a segurança ou o desempenho? Essa ordem é reaproveitada na prioridade das telas (Fase 4) e na severidade das não conformidades (Fase 6).</p></li>
+    <li><h3>Levantar os requisitos de robustez</h3>
+      <p>Monte o perfil de missão a partir do calendário de provas e a árvore de cargas funcionais. Divida o veículo em setores e associe cada setor à norma ambiental do perfil (a ISO 16750 para veículos terrestres). Agora há uma linha por setor; depois da Fase 2, uma por módulo.</p></li>
+    <li><h3>Definir transmissão e armazenamento</h3>
+      <p>Registro local suficiente para a sessão mais longa, sem perda. Para as variáveis em tempo real: intervalo de atualização, alcance e latência. Defina também o comportamento em corte de energia, o acesso aos dados depois da sessão, a perda máxima de mensagens, a indicação de dado desatualizado, o tempo absoluto e a tolerância de sincronismo. Por fim, por quanto tempo os dados são guardados e onde ficam depois do ciclo.</p></li>
+    <li><h3>Definir os requisitos de alimentação</h3>
+      <p>Corrente por setor ou elemento, normal e de pico; tensão e faixa aceitável; autonomia para o cenário mais longo sem recarga; a bateria ao longo da vida útil; e as proteções, com os limites em que não devem atuar e em que devem atuar. O dimensionamento em si é da Fase 5.</p></li>
+    <li><h3>Definir a interface com os usuários</h3>
+      <p>O que o piloto ou operador e a equipe de apoio veem, de que forma e com que frequência: taxa de atualização, tamanho dos caracteres pela altura angular e uma resposta definida para cada alerta. Valide com os usuários de verdade.</p></li>
+    <li><h3>Conferir a conformidade com o regulamento</h3>
+      <p>Liste as fontes: o regulamento (com a versão lida e a versão em vigor), as normas, os limites da equipe e a legislação local, como as regras de rádio. Leia de forma sistemática, <b>inclusive as seções de outros sistemas</b> (tanque, freios, estrutura), que costumam esconder exigências para a eletrônica. Monte a lista: regra, requisito derivado e como é atendido. Conflitos são resolvidos num registro de decisão.</p>
+      <p>Nunca se cita um item de regulamento que não foi lido. Os números de item que aparecem no perfil servem só como tema a procurar no documento da equipe.</p></li>
+    <li><h3>Escrever os requisitos</h3>
+      <p>Quatro regras: uma condição por requisito; grandeza, valor e unidade; o objetivo, não a solução; justificativa e fonte. Cada requisito tem identificador, título e família, enunciado com "deve", tipo, origem, justificativa, prioridade, método de verificação, situação e versão. Quando o método é ensaio, já se define o instante de início, a estatística, as repetições e a condição ambiente.</p></li>
+    <li><h3>Consolidar</h3>
+      <p>Reúna tudo no DPR e crie a matriz de rastreabilidade v0.1, com todos os requisitos, a origem e o método previsto de cada um.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Documento</th><th>O que é</th><th>Modelo</th></tr></thead>
+    <tbody>
+      <tr><td>DPR v1.0</td><td>Documento de Pré-Requisitos: variáveis, parâmetros, perfil de missão, robustez, transmissão, alimentação, interface, conformidade e a lista de requisitos</td><td><a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/templates/phase1/DPR.md">DPR.md</a></td></tr>
+      <tr><td>Matriz de rastreabilidade v0.1</td><td>Uma linha por requisito, com origem e método previsto</td><td><a href="https://github.com/competition-embedded-framework/edf-plugin/tree/main/templates/trace">trace/</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Quando a fase está concluída</h2>
+  <p>O revisor confere cada seção do DPR:</p>
+  <ul class="check">
+    <li><b>Variáveis selecionadas:</b> pesos e notas registrados; limite de corte justificado; sensibilidade feita.</li>
+    <li><b>Parâmetros das variáveis:</b> todo valor com fonte; os preliminares com condição de revisão.</li>
+    <li><b>Perfil de missão:</b> coerente com o calendário da equipe.</li>
+    <li><b>Matriz de robustez:</b> todo setor com os seus códigos.</li>
+    <li><b>Transmissão e armazenamento:</b> todo valor ligado ao perfil de missão ou aos usuários.</li>
+    <li><b>Alimentação:</b> origem de cada valor.</li>
+    <li><b>Interface:</b> validada com os usuários.</li>
+    <li><b>Conformidade:</b> versões em vigor; conflitos resolvidos; conferida de novo a cada requisito novo.</li>
+    <li><b>Requisitos:</b> as quatro regras de redação atendidas; método de verificação definido.</li>
+    <li><b>Histórico:</b> a versão 1.0 registrada na aprovação.</li>
+  </ul>
+  <p>Nenhuma decisão de arquitetura é tomada antes de o DPR ser aprovado.</p>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>A fase ganha a definição do item, a identificação de perigos e a classificação de risco, e dela saem os objetivos de segurança, os estados seguros e os requisitos de segurança com nível L1, L2 ou L3. Itens de segurança exigidos pelo regulamento são no mínimo L2.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>As escalas, as fórmulas e os exemplos de cada etapa estão no plugin: <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/skills/edf-phase1-prerequisites/SKILL.md">skill da Fase 1</a> e <a href="https://github.com/competition-embedded-framework/edf-plugin/blob/main/skills/edf-phase1-prerequisites/references/methods.md">métodos</a> (em inglês).</p>
+</section>
+<p class="pager"><a href="/pt/framework/">← Visão geral</a><a href="/pt/framework/fase-2/">Fase 2: Arquitetura e topologia →</a></p>
+<nav class="phase-nav" aria-label="Fases do framework"><a href="/pt/framework/">Visão geral</a><a href="/pt/framework/fase-1/" aria-current="page"><b>1</b> Pré-requisitos</a><a href="/pt/framework/fase-2/"><b>2</b> Arquitetura e topologia</a><a href="/pt/framework/fase-3/"><b>3</b> Hardware e firmware</a><a href="/pt/framework/fase-4/"><b>4</b> Software e IHM</a><a href="/pt/framework/fase-5/"><b>5</b> Alimentação elétrica</a><a href="/pt/framework/fase-6/"><b>6</b> Validação</a><a href="/pt/framework/fase-7/"><b>7</b> Documentação técnica</a></nav>
+<p class="backhome"><a href="/pt/">← Início</a></p>
+</main>
+
+<footer>
+  <p>Autores: Calebe Mignella Gutirrez (<a href="https://github.com/CalebeMG">CalebeMG</a>) e Rodrigo Massao Tibana (<a href="https://github.com/massaotibana">massaotibana</a>).</p>
+  <p>Framework e plugin sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, código da telemetria sob licença MIT: use e adapte para a sua equipe, citando os autores.</p>
+  <p><a href="https://github.com/competition-embedded-framework">github.com/competition-embedded-framework</a></p>
+</footer>
+
+</div>
+</body>
+</html>

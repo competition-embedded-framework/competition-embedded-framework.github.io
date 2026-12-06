@@ -20,4 +20,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/install/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/instalar/"/>
   </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-1/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-2/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-3/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-4/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-5/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-6/</loc>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/framework/fase-7/</loc>
+  </url>
 </urlset>

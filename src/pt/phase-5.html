@@ -1,0 +1,68 @@
+<section>
+  <h2>Para que serve</h2>
+  <p>A Fase 5 define de onde vem a energia, como ela é distribuída e protegida, quais fios e conectores são usados e por quanto tempo o sistema funciona. Sempre na rede de baixa tensão que alimenta a eletrônica.</p>
+  <p>A fase depende muito do <b>regulamento</b>: chaves gerais, proteções obrigatórias, limites de bateria. E muda de foco conforme haja ou não <b>geração a bordo</b>: sem ela, toda a energia vem da bateria e a autonomia é o centro; com ela, entram o balanço de carga e os transitórios associados.</p>
+</section>
+
+<section>
+  <h2>Do que você precisa</h2>
+  <ul class="plain">
+    <li>Os requisitos de alimentação e a lista de conformidade do DPR.</li>
+    <li>O código elétrico da norma ambiental (a ISO 16750-2, ou o equivalente indicado no perfil).</li>
+    <li>A topologia de alimentação e o orçamento de energia do DAT.</li>
+    <li>O <b>consumo medido na Fase 3</b>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Passo a passo</h2>
+  <ol class="steps wide">
+    <li><h3>Fazer o inventário de cargas</h3>
+      <p>Toda carga ligada à mesma fonte, inclusive as que não são da eletrônica mas dividem a bateria, como uma luz de freio obrigatória. Para cada uma: módulo ou interface; tensão; corrente normal; pico e a sua duração; tempo no cenário de referência; energia; <b>origem do valor</b> (folha de dados, estimativa ou medição); e o ramo de proteção.</p>
+      <p>As estimativas da Fase 1 vão sendo trocadas pelas medições da Fase 3, e a coluna de origem mostra quanto já está confirmado. Peça cedo as cargas dos outros subsistemas.</p></li>
+    <li><h3>Definir a distribuição e a proteção</h3>
+      <p>Um diagrama unifilar com a fonte, a proteção principal, as chaves gerais, o barramento, os ramos protegidos e os reguladores locais. O regulamento fixa parte disso, então confira o da sua categoria.</p>
+      <p>O retorno de terra tem um ponto de referência definido, para que as correntes de potência não passem pelas referências dos sensores. Os eventos elétricos (queda, sobretensão, inversão de polaridade) são tratados <b>em conjunto</b> pela distribuição e pela entrada de cada módulo.</p></li>
+    <li><h3>Dimensionar proteções e condutores</h3>
+      <p>Para cada ramo, três correntes: a de projeto <i>I<sub>B</sub></i>, do inventário; a nominal da proteção <i>I<sub>n</sub></i>; e a capacidade do condutor <i>I<sub>Z</sub></i>, na temperatura do setor por onde ele passa. A regra é <b><i>I<sub>B</sub></i> ≤ <i>I<sub>n</sub></i> ≤ <i>I<sub>Z</sub></i></b>.</p>
+      <p>Em fusíveis: corrente contínua até 75% do valor nominal a 25 °C, com redução adicional pela temperatura do setor; tensão nominal acima da do circuito; capacidade de interrupção acima da maior corrente de falta. <b>Seletividade:</b> uma falha dentro de um módulo deve abrir a proteção de entrada do módulo, e não o fusível do ramo.</p>
+      <p>A seção do fio sai da capacidade de corrente e da <b>queda de tensão</b>: Δ<i>V</i> = 2·ρ·<i>L</i>·<i>I<sub>B</sub></i> / <i>S</i>. A carga mais distante, no fim da descarga, precisa continuar acima da tensão mínima de entrada dos reguladores. Os conectores são escolhidos pela corrente por contato, pelo número de vias, pelo grau de proteção do setor e pela trava mecânica.</p></li>
+    <li><h3>Dimensionar a fonte e a autonomia</h3>
+      <p>Sem geração a bordo, a capacidade mínima é <i>C</i><sub>mín</sub> = Σ(<i>I<sub>i</sub></i>·<i>t<sub>i</sub></i>)·(1 + <i>m</i>) / <i>f<sub>u</sub></i>, em que <i>f<sub>u</sub></i> é a fração utilizável da capacidade nominal e <i>m</i> é a margem para envelhecimento e temperatura, as duas tiradas da folha de dados da bateria. Respeite os limites do regulamento para química e capacidade.</p>
+      <p>Com geração, faça o balanço de carga no uso real e a proteção contra transitórios. Por fim, compare a <b>curva de descarga</b> da bateria com a tensão mínima de operação dos módulos até o fim do cenário.</p></li>
+    <li><h3>Documentar o sistema elétrico</h3>
+      <p>O <b>diagrama elétrico</b>, com símbolos padronizados. A <b>lista de fios</b>: identificador marcado nas duas pontas (como W-012), conector e pino de origem e de destino, função, seção e cor, comprimento, ramo de proteção e interface. E o <b>memorial de cálculo</b>: inventário, coordenação, dimensionamento, autonomia e premissas.</p>
+      <p>Se o regulamento pede um memorial elétrico para a inspeção técnica, organize este para servir também a esse fim.</p></li>
+    <li><h3>Verificar</h3>
+      <p>Antes de instalar: inspeção do chicote contra a lista de fios, continuidade e isolação entre condutores. Instalado: correntes dos ramos em operação normal e nos picos, tensão na carga mais distante com corrente máxima e autonomia da bateria em bancada, com uma carga representativa. Os resultados seguem para a Fase 6 como ensaios dos requisitos de alimentação.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>O que a fase entrega e o que o revisor confere</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Artefato</th><th>Conteúdo mínimo</th><th>O revisor confere</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase5/load-inventory.csv">Inventário de cargas</a></td><td>As colunas da etapa 1</td><td>Toda carga com origem do valor; consumo medido para os módulos já construídos</td></tr>
+      <tr><td>Diagrama elétrico</td><td>Fonte, proteções, chaves, ramos e cargas</td><td>Itens do regulamento atendidos, conforme a lista de conformidade</td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase5/wire-list.csv">Lista de fios e conectores</a></td><td>As colunas da etapa 5</td><td>Corresponde ao chicote como construído</td></tr>
+      <tr><td><a href="{PLUGIN}/blob/main/templates/phase5/calculation-memo.md">Memorial de cálculo</a></td><td>Coordenação, queda de tensão, autonomia e premissas</td><td>Todos os ramos coordenados; autonomia acima do cenário de referência, com margem</td></tr>
+      <tr><td>Registro de verificação do chicote</td><td>Inspeção, continuidade, isolação, correntes e tensões</td><td>Nenhuma pendência que afete a segurança</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Rastreabilidade</h2>
+  <p>Cada carga aponta para um módulo ou uma interface; cada fio, para um ramo de proteção e uma interface. Os requisitos de alimentação e os do regulamento elétrico ganham na matriz o ramo que os implementa e o ensaio ou o item do memorial que os verifica.</p>
+</section>
+
+<section>
+  <h2>Com o módulo de segurança</h2>
+  <p>Ramo protegido ou fonte separada para as cargas de segurança; comportamento definido em queda de tensão; e a fiação de intertravamentos e chaves conforme o regulamento.</p>
+</section>
+
+<section>
+  <h2>Método detalhado</h2>
+  <p>No plugin: <a href="{PLUGIN}/blob/main/skills/edf-phase5-power/SKILL.md">skill da Fase 5</a> (em inglês).</p>
+</section>
