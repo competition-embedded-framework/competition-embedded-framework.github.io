@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Framework de projeto de sistemas embarcados para veículos de competição: Baja SAE, Fórmula SAE, drones, foguetes</title>
-<meta name="description" content="Framework de projeto, de código aberto, para a eletrônica embarcada de veículos de competição universitária (Baja SAE Brasil, Fórmula SAE, Formula Student, drones, foguetes): sete fases, rastreabilidade de requisitos, plugin de IA para Claude e ChatGPT e uma telemetria CAN como aplicação de referência.">
+<title>Framework de projeto de sistemas embarcados para equipes de competição: Baja, Fórmula, drones, foguetes, robôs</title>
+<meta name="description" content="Framework de projeto, de código aberto, para a eletrônica embarcada de equipes de competição universitárias (Baja SAE Brasil, Fórmula SAE, Formula Student, drones, foguetemodelismo, robótica): sete fases, rastreabilidade de requisitos, plugin de IA para Claude e ChatGPT e uma telemetria CAN como aplicação de referência.">
 <link rel="canonical" href="https://competition-embedded-framework.github.io/pt/">
 <link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/">
@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Competition Embedded Framework">
-<meta property="og:title" content="Framework de projeto de sistemas embarcados para veículos de competição">
-<meta property="og:description" content="Um framework de projeto para a eletrônica embarcada de veículos de competição universitária, um plugin de IA que conduz a equipe por ele e uma telemetria CAN como aplicação de referência.">
+<meta property="og:title" content="Framework de projeto de sistemas embarcados para equipes de competição">
+<meta property="og:description" content="Um framework de projeto para a eletrônica embarcada de equipes de competição universitárias (carros, drones, foguetes, robôs), um plugin de IA que conduz a equipe por ele e uma telemetria CAN como aplicação de referência.">
 <meta property="og:url" content="https://competition-embedded-framework.github.io/pt/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -33,7 +33,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Embedded Design Framework",
-      "description": "Framework de projeto para a eletrônica embarcada de baixa tensão de veículos de competição universitária: sete fases, critérios de transição, rastreabilidade de requisitos, registros de decisão e modelos de artefatos.",
+      "description": "Framework de projeto para a eletrônica embarcada de baixa tensão de equipes de competição universitárias (Baja, Fórmula, drones, foguetes, robôs): sete fases, critérios de transição, rastreabilidade de requisitos, registros de decisão e modelos de artefatos.",
       "codeRepository": "https://github.com/competition-embedded-framework/embedded-design-framework",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "author": [{"@type": "Person", "name": "Calebe Mignella Gutirrez"}, {"@type": "Person", "name": "Rodrigo Massao Tibana"}]
@@ -73,9 +73,9 @@
 
 <main>
 <div class="hero">
-  <p class="kicker">Código aberto · Baja SAE Brasil · Fórmula SAE · Formula Student</p>
-  <h1>Um framework de projeto para a eletrônica de veículos de competição</h1>
-  <p class="lead">As equipes universitárias renovam boa parte dos membros a cada temporada, e na eletrônica embarcada os requisitos, as decisões de projeto e os resultados de ensaio costumam ir embora com eles. O framework de projeto (EDF, de Embedded Design Framework) torna esse conhecimento explícito e rastreável, para que a próxima equipe herde uma base em vez de uma folha em branco.</p>
+  <p class="kicker">Código aberto · Baja · Fórmula · Drones · Foguetes · Robôs</p>
+  <h1>Um framework de projeto para a eletrônica de equipes de competição</h1>
+  <p class="lead">As equipes universitárias renovam boa parte dos membros a cada temporada, e na eletrônica embarcada os requisitos, as decisões de projeto e os resultados de ensaio costumam ir embora com eles. O framework de projeto (EDF, de Embedded Design Framework) torna esse conhecimento explícito e rastreável, para que a próxima equipe herde uma base em vez de uma folha em branco. Serve para qualquer equipe que constrói eletrônica para competir: um carro de Baja ou de Fórmula, um drone, um foguete, um robô.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/competition-embedded-framework/edf-plugin">Usar com um assistente de IA</a>
     <a class="btn" href="https://github.com/competition-embedded-framework/embedded-design-framework">Ler o framework</a>
@@ -110,14 +110,14 @@
 
 <section id="framework">
   <h2>O framework em sete fases</h2>
-  <p class="sub">Para a eletrônica de baixa tensão: instrumentação, aquisição e registro de dados, telemetria, interfaces do piloto e da equipe e a alimentação delas. Os requisitos e ensaios ambientais se baseiam na série ISO 16750 e no regulamento da competição.</p>
+  <p class="sub">Para a eletrônica de baixa tensão, seja qual for o projeto da equipe: instrumentação, aquisição e registro de dados, telemetria, interfaces do operador e da equipe e a alimentação delas. O regulamento de cada categoria sempre prevalece; um perfil o traz para dentro do processo.</p>
   <ol class="phases">
     <li><b>Pré-requisitos</b><span>escopo, partes interessadas, regulamento, restrições da equipe</span></li>
     <li><b>Arquitetura e topologia</b><span>módulos, interfaces, barramentos como o CAN</span></li>
     <li><b>Hardware e firmware</b><span>esquemáticos, placas, primeira energização</span></li>
-    <li><b>Software e interfaces</b><span>o software do box e o que o piloto vê</span></li>
+    <li><b>Software e interfaces</b><span>o software de apoio e o que o operador vê</span></li>
     <li><b>Alimentação elétrica</b><span>balanço de consumo, proteção, distribuição</span></li>
-    <li><b>Validação</b><span>ensaios de bancada e de pista, injeção de falhas</span></li>
+    <li><b>Validação</b><span>ensaios de bancada e de campo, injeção de falhas</span></li>
     <li><b>Documentação</b><span>uma base que a próxima equipe consegue retomar</span></li>
   </ol>
 </section>
@@ -143,7 +143,7 @@
         <li>Adapta-se à categoria por perfis: Baja SAE, Fórmula SAE, drones, foguetes, ou um perfil montado para a sua categoria.</li>
         <li>Gera um relatório de situação com a matriz de rastreabilidade e a evolução ao longo do tempo, e exporta a matriz para Excel.</li>
         <li>Verifica a rastreabilidade a cada push, com um workflow pronto do GitHub Actions.</li>
-        <li>Tem um módulo de segurança opcional para sistemas críticos.</li>
+        <li>Tem um módulo de segurança opcional para sistemas críticos, como um controlador de voo ou a recuperação de um foguete.</li>
       </ul>
     </div>
   </div>
@@ -151,7 +151,7 @@
 
 <section id="thesis">
   <h2>De onde vem</h2>
-  <p class="sub">O framework foi proposto e aplicado de ponta a ponta num Trabalho de Formatura de Engenharia Elétrica da Escola Politécnica da USP (2026), seguindo a Design Science Research Methodology.</p>
+  <p class="sub">O framework foi proposto e aplicado de ponta a ponta num Trabalho de Formatura de Engenharia Elétrica da Escola Politécnica da USP (2026), seguindo a Design Science Research Methodology. Ele nasceu numa equipe de Baja SAE e foi aplicado lá de ponta a ponta; os perfis levam o mesmo processo para Fórmula, drones, foguetes e qualquer outra categoria. Na aplicação do Baja, os requisitos e ensaios ambientais se basearam na série ISO 16750.</p>
   <blockquote>GUTIRREZ, Calebe Mignella; TIBANA, Rodrigo Massao. <cite>Desenvolvimento e aplicação de um framework de projeto para sistemas eletrônicos embarcados em veículos de competição</cite>. Trabalho de Formatura (Engenharia Elétrica), Escola Politécnica, Universidade de São Paulo, São Paulo, 2026.</blockquote>
   <p>Orientador: Prof. Dr. Renato Machado Monaro. Os documentos do framework e o TCC serão publicados no <a href="https://github.com/competition-embedded-framework/embedded-design-framework">repositório do framework</a> depois da aprovação das versões finais.</p>
 </section>

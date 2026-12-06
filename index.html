@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embedded Design Framework for competition vehicles: Baja SAE, Formula SAE, drones, rockets</title>
-<meta name="description" content="Open-source design framework for the embedded electronics of student competition vehicles (Baja SAE, Formula SAE, Formula Student, drones, rockets): seven phases, requirement traceability, an AI assistant plugin for Claude and ChatGPT, and a CAN telemetry reference application.">
+<title>Embedded Design Framework for student competition teams: Baja, Formula, drones, rockets, robots</title>
+<meta name="description" content="Open-source design framework for the embedded electronics of student competition teams (Baja SAE, Formula SAE, Formula Student, drones, rocketry, robotics): seven phases, requirement traceability, an AI assistant plugin for Claude and ChatGPT, and a CAN telemetry reference application.">
 <link rel="canonical" href="https://competition-embedded-framework.github.io/">
 <link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/">
@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Competition Embedded Framework">
-<meta property="og:title" content="Embedded Design Framework for competition vehicles">
-<meta property="og:description" content="A design framework for the embedded electronics of student competition vehicles, an AI assistant plugin that guides a team through it, and a CAN telemetry reference application.">
+<meta property="og:title" content="Embedded Design Framework for student competition teams">
+<meta property="og:description" content="A design framework for the embedded electronics of student competition teams (cars, drones, rockets, robots), an AI assistant plugin that guides the team through it, and a CAN telemetry reference application.">
 <meta property="og:url" content="https://competition-embedded-framework.github.io/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -33,7 +33,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Embedded Design Framework",
-      "description": "Design framework for low-voltage embedded electronics in student competition vehicles: seven phases, transition criteria, requirement traceability, decision records and artifact templates.",
+      "description": "Design framework for the low-voltage embedded electronics of student competition teams (Baja, Formula, drones, rockets, robots): seven phases, transition criteria, requirement traceability, decision records and artifact templates.",
       "codeRepository": "https://github.com/competition-embedded-framework/embedded-design-framework",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "author": [{"@type": "Person", "name": "Calebe Mignella Gutirrez"}, {"@type": "Person", "name": "Rodrigo Massao Tibana"}]
@@ -73,9 +73,9 @@
 
 <main>
 <div class="hero">
-  <p class="kicker">Open source · Baja SAE · Formula SAE · Formula Student</p>
-  <h1>A design framework for the electronics of competition vehicles</h1>
-  <p class="lead">Student teams renew most of their members every season, and in embedded electronics the requirements, design decisions and test results usually leave with them. The Embedded Design Framework (EDF) makes that knowledge explicit and traceable, so the next team inherits a baseline instead of a blank page.</p>
+  <p class="kicker">Open source · Baja · Formula · Drones · Rockets · Robots</p>
+  <h1>A design framework for the electronics of competition teams</h1>
+  <p class="lead">Student teams renew most of their members every season, and in embedded electronics the requirements, design decisions and test results usually leave with them. The Embedded Design Framework (EDF) makes that knowledge explicit and traceable, so the next team inherits a baseline instead of a blank page. It fits any team that builds electronics to compete: a Baja or Formula car, a drone, a rocket, a robot.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/competition-embedded-framework/edf-plugin">Use it with an AI assistant</a>
     <a class="btn" href="https://github.com/competition-embedded-framework/embedded-design-framework">Read the framework</a>
@@ -110,14 +110,14 @@
 
 <section id="framework">
   <h2>The framework in seven phases</h2>
-  <p class="sub">For low-voltage electronics: instrumentation, data acquisition and logging, telemetry, driver and crew interfaces, and their power distribution. Environmental requirements and tests are based on the ISO 16750 series and on the competition rules.</p>
+  <p class="sub">For low-voltage electronics, whatever the team builds: instrumentation, data acquisition and logging, telemetry, operator and crew interfaces, and their power distribution. The rules of each category always come first; a profile brings them into the process.</p>
   <ol class="phases">
     <li><b>Prerequisites</b><span>scope, stakeholders, rules, team constraints</span></li>
     <li><b>Architecture and topology</b><span>modules, interfaces, buses such as CAN</span></li>
     <li><b>Hardware and firmware</b><span>schematics, boards, bring-up</span></li>
-    <li><b>Software and interfaces</b><span>pit software and what the driver sees</span></li>
+    <li><b>Software and interfaces</b><span>ground software and what the operator sees</span></li>
     <li><b>Electrical power supply</b><span>budget, protection, distribution</span></li>
-    <li><b>Validation</b><span>bench and track tests, fault injection</span></li>
+    <li><b>Validation</b><span>bench and field tests, fault injection</span></li>
     <li><b>Documentation</b><span>a baseline the next team can pick up</span></li>
   </ol>
 </section>
@@ -143,7 +143,7 @@
         <li>Adapts to the category through profiles: Baja SAE, Formula SAE, drones, rocketry, or one built for your category.</li>
         <li>Renders a status report with the traceability matrix and its evolution over time, and exports the matrix to Excel.</li>
         <li>Checks traceability on every push with a ready GitHub Actions workflow.</li>
-        <li>Adds an optional safety module for safety-critical systems.</li>
+        <li>Adds an optional safety module for safety-critical systems, such as a flight controller or a rocket recovery system.</li>
       </ul>
     </div>
   </div>
@@ -151,7 +151,7 @@
 
 <section id="thesis">
   <h2>Where it comes from</h2>
-  <p class="sub">The framework was proposed and applied end to end in an undergraduate thesis in Electrical Engineering at Escola Politécnica, University of São Paulo (2026), following the Design Science Research Methodology.</p>
+  <p class="sub">The framework was proposed and applied end to end in an undergraduate thesis in Electrical Engineering at Escola Politécnica, University of São Paulo (2026), following the Design Science Research Methodology. It was born in a Baja SAE team and applied there end to end; the profiles carry the same process to Formula, drones, rocketry and any other category. In the Baja application, the environmental requirements and tests were based on the ISO 16750 series.</p>
   <blockquote>GUTIRREZ, Calebe Mignella; TIBANA, Rodrigo Massao. <cite>Desenvolvimento e aplicação de um framework de projeto para sistemas eletrônicos embarcados em veículos de competição</cite>. Trabalho de Formatura (Engenharia Elétrica), Escola Politécnica, Universidade de São Paulo, São Paulo, 2026.</blockquote>
   <p>Advisor: Prof. Dr. Renato Machado Monaro. The framework documents and the thesis will be published in the <a href="https://github.com/competition-embedded-framework/embedded-design-framework">framework repository</a> once the final versions are approved.</p>
 </section>
