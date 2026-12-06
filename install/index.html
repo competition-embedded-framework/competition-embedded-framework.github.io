@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install the EDF plugin in Claude Code, Claude, ChatGPT and Codex</title>
+<meta name="description" content="Step-by-step install guide, with screenshots, for the Embedded Design Framework plugin (EDF) in Claude Code, the Claude desktop app (Cowork), the ChatGPT desktop app and OpenAI Codex.">
+<link rel="canonical" href="https://competition-embedded-framework.github.io/install/">
+<link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/install/">
+<link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/instalar/">
+<link rel="alternate" hreflang="x-default" href="https://competition-embedded-framework.github.io/install/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Competition Embedded Framework">
+<meta property="og:title" content="How to install the EDF plugin in Claude Code, Claude, ChatGPT and Codex">
+<meta property="og:description" content="Step-by-step install guide, with screenshots, for the Embedded Design Framework plugin (EDF) in Claude Code, the Claude desktop app (Cowork), the ChatGPT desktop app and OpenAI Codex.">
+<meta property="og:url" content="https://competition-embedded-framework.github.io/install/">
+<meta property="og:image" content="https://competition-embedded-framework.github.io/img/install/chatgpt-7.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to install the EDF plugin in Claude Code, Claude, ChatGPT and Codex",
+ "description": "Step-by-step install guide, with screenshots, for the Embedded Design Framework plugin (EDF) in Claude Code, the Claude desktop app (Cowork), the ChatGPT desktop app and OpenAI Codex.",
+ "inLanguage": "en",
+ "step": [
+  {
+   "@type": "HowToSection",
+   "name": "Claude Code"
+  },
+  {
+   "@type": "HowToSection",
+   "name": "Claude desktop app (Cowork)"
+  },
+  {
+   "@type": "HowToSection",
+   "name": "ChatGPT"
+  },
+  {
+   "@type": "HowToSection",
+   "name": "OpenAI Codex"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5" fill="currentColor" opacity=".12"/><rect x="5" y="5" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 16.5l3.5 3.5L21 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11h4M1 16h4M1 21h4M27 11h4M27 16h4M27 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Competition Embedded Framework
+  </a>
+  <nav class="lang" aria-label="Language"><strong>English</strong> · <a href="/pt/instalar/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <p class="kicker">EDF plugin · install guide</p>
+  <h1>Install the EDF plugin</h1>
+  <p class="lead">Pick the assistant your team uses. Each guide takes a few minutes and ends with a check that the plugin is working.</p>
+  <div class="cta"><a class="btn" href="#claude-code">Claude Code</a><a class="btn" href="#cowork">Claude desktop app (Cowork)</a><a class="btn" href="#chatgpt">ChatGPT</a><a class="btn" href="#codex">OpenAI Codex</a></div>
+  <p class="fine">Screenshots from December 2026, taken with the apps in Portuguese; menu names may differ slightly between versions. The red rectangles mark where to click.</p>
+</div>
+<section class="guide" id="claude-code"><h2>Claude Code</h2><p class="sub">Command line (terminal) · Windows, Mac or Linux</p><p class="need"><b>You will need:</b> You need Claude Code installed and signed in, Git and <b>Python 3.10 or newer</b>. Claude Code runs in the terminal, so this guide shows the commands to type instead of screenshots.</p><ol class="steps"><li><h3>Open Claude Code in the project folder</h3><p>In the terminal, go to the team's repository and run <code>claude</code>.</p><pre><code>cd path/to/the-team-repository
+claude</code></pre></li><li><h3>Add the EDF marketplace</h3><p>Inside Claude Code, type:</p><pre><code>/plugin marketplace add competition-embedded-framework/edf-plugin</code></pre></li><li><h3>Install the plugin</h3><pre><code>/plugin install edf@competition-embedded-framework</code></pre><p>If it asks for the scope, choose <b>user</b> (all your projects) or <b>project</b> (recorded in the repository, so the whole team gets it when they open the project).</p></li><li><h3>Restart and check the MCP server</h3><p>Leave (<code>/exit</code>) and open <code>claude</code> again. Then type:</p><pre><code>/mcp</code></pre><p>The list should show <b>edf</b> as connected. The <code>/plugin</code> menu lists the installed plugins and lets you update or remove them.</p></li></ol></section><section class="guide" id="cowork"><h2>Claude desktop app (Cowork)</h2><p class="sub">Claude desktop app, Windows or Mac · paid plan</p><p class="need"><b>You will need:</b> You need the Claude desktop app up to date and <b>Python 3.10 or newer</b> installed (nothing else, no packages). On Team and Enterprise plans the organization owner can add the marketplace for everyone in <i>Organization settings → Plugins &amp; skills → Marketplaces</i>.</p><ol class="steps"><li><h3>Open the Plugins page</h3><p>In the sidebar of the Claude app, click <b>Plugins</b>. Then click <b>Add</b>, on the right.</p><figure><img src="/img/install/cowork-1.png" width="800" height="190" loading="lazy" alt="Claude desktop app (Cowork): Open the Plugins page"><figcaption>Plugins page (the rest of the account was blurred).</figcaption></figure></li><li><h3>Choose “Add marketplace”</h3><figure><img src="/img/install/cowork-2.png" width="380" height="170" loading="lazy" alt="Claude desktop app (Cowork): Choose “Add marketplace”"></figure></li><li><h3>Choose “Add from a repository”</h3><figure><img src="/img/install/cowork-3.png" width="328" height="200" loading="lazy" alt="Claude desktop app (Cowork): Choose “Add from a repository”"></figure></li><li><h3>Type the EDF repository and click Sync</h3><p>In the <b>URL</b> field, type <code>competition-embedded-framework/edf-plugin</code> and pick the <b>Use “…”</b> option that appears. To receive updates by itself, turn on <b>Sync automatically</b>. Click <b>Sync</b>.</p><figure><img src="/img/install/cowork-4.png" width="328" height="250" loading="lazy" alt="Claude desktop app (Cowork): Type the EDF repository and click Sync"></figure></li><li><h3>Install the Edf plugin</h3><p>The marketplace shows the <b>edf</b> plugin: click <b>Add</b>. It then appears in <b>Plugins → Your plugins</b>, under “Other plugins”, as <i>Connector and skills</i>.</p><figure><img src="/img/install/cowork-5.png" width="600" height="352" loading="lazy" alt="Claude desktop app (Cowork): Install the Edf plugin"></figure></li><li><h3>Check the local MCP server</h3><p>Click <b>Edf</b>. Under <b>Local MCP servers</b> you should see <b>edf</b> (“Runs on your computer”). It does the automatic checks and needs Python 3.10+ on the computer. The version is on the right: check that it is the latest one.</p><figure><img src="/img/install/cowork-6.png" width="600" height="455" loading="lazy" alt="Claude desktop app (Cowork): Check the local MCP server"></figure></li><li><h3>Use it in a Cowork conversation</h3><p>In a new conversation, the <b>+</b> button → <b>Plugins</b> → <b>Edf</b> lists the skills. In <b>+ → Plugins → Connectors</b>, check that <b>edf</b> is on (desktop app only; claude.ai in the browser does not run local servers, so it is not listed there). Usually you do not need to pick anything: ask for something from EDF and Claude uses the right skill.</p><figure><img src="/img/install/cowork-7.png" width="406" height="250" loading="lazy" alt="Claude desktop app (Cowork): Use it in a Cowork conversation"></figure></li></ol></section><section class="guide" id="chatgpt"><h2>ChatGPT</h2><p class="sub">ChatGPT desktop app (Windows or Mac)</p><p class="need"><b>You will need:</b> You need the ChatGPT desktop app and <b>Python 3.10 or newer</b>. ChatGPT in the browser does not run local servers: there, use the skill ZIPs from the repository's Releases page.</p><ol class="steps"><li><h3>Open Settings</h3><p>In the ChatGPT desktop app, click your avatar (bottom left) → <b>Settings</b>.</p><figure><img src="/img/install/chatgpt-1.png" width="200" height="165" loading="lazy" alt="ChatGPT: Open Settings"><figcaption>Account menu (the user name was blurred).</figcaption></figure></li><li><h3>Go to Integrations → Plugins and click Add</h3><figure><img src="/img/install/chatgpt-2.png" width="1245" height="380" loading="lazy" alt="ChatGPT: Go to Integrations → Plugins and click Add"></figure></li><li><h3>Choose “Add marketplace”</h3><figure><img src="/img/install/chatgpt-3.png" width="235" height="135" loading="lazy" alt="ChatGPT: Choose “Add marketplace”"></figure></li><li><h3>Type the repository and confirm</h3><p>In <b>Source</b>, type <code>competition-embedded-framework/edf-plugin</code>. Leave the other fields empty and click <b>Add marketplace</b>.</p><figure><img src="/img/install/chatgpt-4.png" width="576" height="400" loading="lazy" alt="ChatGPT: Type the repository and confirm"></figure></li><li><h3>Install the Embedded Design Framework</h3><p>The app opens the <b>Plugins</b> page, on the <b>Personal</b> tab, with the <b>Competition Embedded Framework</b> marketplace. Click the <b>+</b> next to <b>Embedded Design Framework</b>. (To come back to this screen later: <b>Browse directory → Personal</b>.)</p><figure><img src="/img/install/chatgpt-5.png" width="460" height="245" loading="lazy" alt="ChatGPT: Install the Embedded Design Framework"></figure></li><li><h3>If “Ready to use” appears</h3><p><b>Set up</b> opens a conversation that already runs the <code>edf-start</code> skill in the folder open in Codex: use it only if that folder is the team's repository. Otherwise click <b>Maybe later</b>.</p><figure><img src="/img/install/chatgpt-6.png" width="380" height="348" loading="lazy" alt="ChatGPT: If “Ready to use” appears"></figure></li><li><h3>Check the installed plugin</h3><p>In <b>Settings → Plugins</b>, the <b>Embedded Design Framework</b> appears with its switch on. Click it to see the skills, turn each one on or off, and uninstall.</p><figure><img src="/img/install/chatgpt-7.png" width="720" height="360" loading="lazy" alt="ChatGPT: Check the installed plugin"></figure></li><li><h3>Check the edf MCP server</h3><p>Click <b>Embedded Design Framework</b>. Under <b>MCP servers</b> you should see <b>edf</b>: it does the automatic checks (audit, transition criteria, report, spreadsheets, doctor). It needs plugin version <b>0.7.1</b> or newer; if you installed earlier, go to <b>Plugins → Marketplace → Update</b>.</p><figure><img src="/img/install/chatgpt-8.png" width="710" height="205" loading="lazy" alt="ChatGPT: Check the edf MCP server"></figure></li><li><h3>Test it in a conversation</h3><p>In a new chat, ask: <b>"Call the doctor tool of the edf server"</b>. The answer shows the diagnosis; <i>edf.yaml not found</i> is normal outside the team's repository.</p><figure><img src="/img/install/chatgpt-9.png" width="725" height="395" loading="lazy" alt="ChatGPT: Test it in a conversation"></figure></li></ol></section><section class="guide" id="codex"><h2>OpenAI Codex</h2><p class="sub">OpenAI Codex: command line or desktop app</p><p class="need"><b>You will need:</b> You need Codex installed and signed in, Git and <b>Python 3.10 or newer</b>. For the command line this guide shows the commands to type; for the desktop app, the screenshots.</p><ol class="steps"><li><h3>Add the marketplace</h3><p>In the terminal:</p><pre><code>codex plugin marketplace add competition-embedded-framework/edf-plugin</code></pre></li><li><h3>Install the plugin</h3><p>Open Codex in the team's repository folder (<code>codex</code>) and type <code>/plugins</code>. Choose the <b>Competition Embedded Framework</b> marketplace and install <b>edf</b>.</p><pre><code>cd path/to/the-team-repository
+codex
+/plugins</code></pre></li><li><h3>In the desktop app (Codex mode)</h3><p>Codex also runs inside the ChatGPT desktop app. The path there is the same as in the ChatGPT guide: <b>Settings → Plugins → Add → Add marketplace</b>, then <b>+</b> on the Embedded Design Framework (<b>Personal</b> tab).</p><figure><img src="/img/install/chatgpt-4.png" width="576" height="400" loading="lazy" alt="OpenAI Codex: In the desktop app (Codex mode)"></figure></li><li><h3>If the edf tools do not show up (manual setup)</h3><p>From version 0.7.1 the plugin starts the <b>edf</b> MCP server by itself (tested in the desktop app). If the tools do not show up in some Codex version, clone the repository (<code>git clone https://github.com/competition-embedded-framework/edf-plugin</code>) and connect the MCP server by editing <code>~/.codex/config.toml</code> (replace the path with the place where you cloned edf-plugin):</p><pre><code>[mcp_servers.edf]
+command = "python"
+args = ["-m", "edf_mcp.server"]
+env = { PYTHONPATH = "C:/path/to/edf-plugin/mcp-server/src", EDF_PLUGIN_ROOT = "C:/path/to/edf-plugin" }</code></pre></li></ol></section>
+<section id="check"><h2>Check that it worked</h2><p>Open a new conversation and ask: <b>"Run the edf doctor"</b>. The assistant calls the <code>doctor</code> tool and shows the Python version, whether the server started and whether it found the project (<code>edf.yaml</code>). If <i>"ok": true</i> appears, everything is right.</p><p>To begin, inside the team's repository: <b>"Let's start the electronics project with EDF"</b>.</p></section>
+<section id="help"><h2>If the edf tools do not show up</h2><ul class="plain"><li>Check that you have <b>Python 3.10 or newer</b>: in the terminal, <code>python --version</code>. No <code>pip install</code> is needed: the server carries everything it uses.</li><li>Close and reopen the app (or start a new session) after installing.</li><li>Meanwhile the skills keep working: where the assistant can run commands, it does the same checks through the plugin's command line.</li><li>Questions and problems: <a href="https://github.com/competition-embedded-framework/edf-plugin/issues">github.com/competition-embedded-framework/edf-plugin/issues</a>.</li></ul></section>
+<p class="backhome"><a href="/">← Home</a></p>
+</main>
+
+<footer>
+  <p>Authors: Calebe Mignella Gutirrez (<a href="https://github.com/CalebeMG">CalebeMG</a>) and Rodrigo Massao Tibana (<a href="https://github.com/massaotibana">massaotibana</a>).</p>
+  <p>Framework and plugin under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, telemetry code under the MIT license: use and adapt them for your team, and credit the authors.</p>
+  <p><a href="https://github.com/competition-embedded-framework">github.com/competition-embedded-framework</a></p>
+</footer>
+
+</div>
+</body>
+</html>

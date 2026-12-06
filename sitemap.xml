@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/"/>
   </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/install/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/instalar/"/>
+  </url>
+  <url>
+    <loc>https://competition-embedded-framework.github.io/pt/instalar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://competition-embedded-framework.github.io/install/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://competition-embedded-framework.github.io/pt/instalar/"/>
+  </url>
 </urlset>

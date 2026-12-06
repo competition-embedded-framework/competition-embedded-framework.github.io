@@ -101,3 +101,21 @@ footer p { margin: 0 0 0.4rem; }
   .cta, .lang { display: none; }
   .card, ol.phases li, pre { break-inside: avoid; }
 }
+
+/* install guide */
+.fine { margin: 1.2rem 0 0; font-size: 0.9rem; color: var(--muted); max-width: 66ch; }
+.need { margin: 0 0 1.2rem; padding: 0.7rem 1rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; max-width: 74ch; font-size: 0.97rem; }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; max-width: 46rem; }
+ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.6rem 2.6rem; }
+ol.steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: 0.05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.9rem; display: grid; place-items: center;
+}
+ol.steps h3 { margin: 0 0 0.3rem; padding-top: 0.1rem; }
+ol.steps p { margin: 0.2rem 0 0.6rem; }
+figure { margin: 0.6rem 0 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+figcaption { margin-top: 0.3rem; font-size: 0.86rem; color: var(--muted); }
+.backhome { margin: 0 0 2rem; font-weight: 600; }
+.guide { scroll-margin-top: 1rem; }
+.guidelink { font-weight: 600; }
