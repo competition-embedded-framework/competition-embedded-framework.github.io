@@ -96,6 +96,12 @@
       <p>Um padrão de codificação registrado no repositório. Tudo sob controle de versão; cada commit cita o requisito, a interface ou a não conformidade que o motivou; as versões seguem o formato maior.menor.correção; e <b>a versão é escrita no cabeçalho de todo arquivo de dados</b> que o sistema produz.</p>
       <p>Cada arquivo-fonte começa com um comentário dizendo o propósito, as interfaces que implementa e os requisitos que atende. Um <b>README</b> explica como compilar, gravar e testar sem ajuda.</p></li>
   </ol>
+  <div class="ex4"><span class="tag">Exemplo ilustrativo, com valores inventados: uma falha previsível e o comportamento especificado</span>
+    <p data-p="baja"><b class="pl">Baja SAE</b> <b>Sem cartão de memória ao ligar.</b> Modo degradado: o módulo continua transmitindo e o painel mostra "sem registro". Recuperação: inserir o cartão e religar.</p>
+    <p data-p="formula"><b class="pl">Fórmula SAE</b> <b>Desligamento no meio do enduro, na troca de piloto.</b> Ao religar, o registro continua num arquivo novo com o mesmo identificador de sessão, sem sobrescrever o anterior.</p>
+    <p data-p="drone"><b class="pl">Drone</b> <b>Perda do enlace de telemetria da carga útil.</b> O registro a bordo continua, nada é enviado ao controlador de voo, e ao reconectar a estação recebe um resumo do que perdeu.</p>
+    <p data-p="foguete"><b class="pl">Foguete</b> <b>Queda breve de tensão durante a queima.</b> O registro não reinicia; o arquivo é gravado em blocos curtos, de modo que um corte perde no máximo o último bloco.</p>
+  </div>
 </section>
 
 <section>
@@ -151,5 +157,6 @@
 </footer>
 
 </div>
+<script src="/profile.js" defer></script>
 </body>
 </html>

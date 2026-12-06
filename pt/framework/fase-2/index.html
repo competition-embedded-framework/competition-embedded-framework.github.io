@@ -89,6 +89,12 @@
     <li><h3>Fechar os orçamentos técnicos</h3>
       <p>Distribua entre os módulos os recursos limitados: energia, taxa de dados por barramento e por enlace, armazenamento, latência e o enlace de rádio (ou a cobertura celular medida). Os valores alocados a cada módulo viram <b>requisitos derivados</b>, verificados nas Fases 3 a 6. Use uma margem mínima em torno de <b>20%</b> para valores estimados, que diminui à medida que as medições substituem as estimativas.</p></li>
   </ol>
+  <div class="ex4"><span class="tag">Exemplo ilustrativo, com valores inventados: uma entrada do dicionário de dados</span>
+    <p data-p="baja"><b class="pl">Baja SAE</b> <code>cvt_temp</code>: temperatura da CVT, em °C, resolução 0,5, faixa de 0 a 150, atualizada a 1 Hz, origem no MOD-02. No CAN: mensagem 0x120, período de 1000 ms.</p>
+    <p data-p="formula"><b class="pl">Fórmula SAE</b> <code>brake_press_f</code>: pressão de freio dianteira, em bar, resolução 0,1, faixa de 0 a 120, a 100 Hz, origem no MOD-03. No CAN: mensagem 0x210, período de 10 ms. O arquivo DBC é compartilhado com outros subsistemas, então tem um responsável só.</p>
+    <p data-p="drone"><b class="pl">Drone</b> <code>bat_cell_v</code>: tensão por célula da bateria de voo, em V, resolução 0,01, faixa de 2,5 a 4,3, a 5 Hz. Origem: lida do controlador de voo, somente leitura.</p>
+    <p data-p="foguete"><b class="pl">Foguete</b> <code>acc_axial</code>: aceleração axial, em g, resolução 0,05, faixa de ±100, a 400 Hz na queima e 50 Hz na descida, origem no MOD-01.</p>
+  </div>
 </section>
 
 <section>
@@ -140,5 +146,6 @@
 </footer>
 
 </div>
+<script src="/profile.js" defer></script>
 </body>
 </html>

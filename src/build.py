@@ -97,6 +97,7 @@ def shell(lang, path, other, title, desc, kicker, h1, lead, body, nav, ld):
 {footer}
 
 </div>
+<script src="/profile.js" defer></script>
 </body>
 </html>
 '''

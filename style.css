@@ -168,3 +168,20 @@ svg.diagram .gate { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
 ol.steps.wide { max-width: 50rem; }
 .toc { columns: 2 16rem; max-width: 46rem; padding-left: 1.2rem; margin: 0.4rem 0 0; }
 .toc li { margin-bottom: 0.25rem; break-inside: avoid; }
+
+/* examples by category */
+.ex4 { margin: 0.8rem 0 1.2rem; padding: 0.8rem 1rem; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; max-width: 74ch; font-size: 0.95rem; }
+.ex4 .tag { display: block; font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; }
+.ex4 p { margin: 0 0 0.6rem; }
+.ex4 p:last-child { margin-bottom: 0; }
+.ex4 .pl { display: inline-block; margin-right: 0.35rem; padding: 0 0.5rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.78rem; font-weight: 650; }
+.ex4 .pick { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.6rem; }
+.ex4 .pick button { font: inherit; font-size: 0.84rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.ex4 .pick button:hover { border-color: var(--accent); }
+.ex4 .pick button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+html[data-perfil="baja"] .ex4 [data-p]:not([data-p="baja"]),
+html[data-perfil="formula"] .ex4 [data-p]:not([data-p="formula"]),
+html[data-perfil="drone"] .ex4 [data-p]:not([data-p="drone"]),
+html[data-perfil="foguete"] .ex4 [data-p]:not([data-p="foguete"]) { display: none; }
+html[data-perfil]:not([data-perfil="todos"]) .ex4 .pl { display: none; }
+ol.steps .ex4 { margin-left: 0; }
