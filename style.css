@@ -185,3 +185,9 @@ html[data-perfil="drone"] .ex4 [data-p]:not([data-p="drone"]),
 html[data-perfil="foguete"] .ex4 [data-p]:not([data-p="foguete"]) { display: none; }
 html[data-perfil]:not([data-perfil="todos"]) .ex4 .pl { display: none; }
 ol.steps .ex4 { margin-left: 0; }
+
+/* contact */
+ul.contact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.8rem; }
+ul.contact li { padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+ul.contact b { display: block; margin-bottom: 0.2rem; }
+ul.contact a { overflow-wrap: anywhere; }
